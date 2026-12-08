@@ -162,7 +162,7 @@ footer a{color:inherit}
 <section id="v-search" class="hide"><div class="wrap"><label for="q" class="hide">Search</label><input type="search" id="q" autocomplete="off"><ul class="vlist" id="qList"></ul></div></section>
 <section id="v-saved" class="hide"><div class="wrap"><h1 style="font-size:clamp(30px,5vw,44px);margin-top:22px" data-s="saved"></h1><ul class="vlist" id="savedList"></ul></div></section>
 </main>
-<footer><div class="wrap">Sanskrit text: public domain. English: Swami Sivananda's translation, via the open <a href="https://github.com/gita/gita">gita/gita</a> dataset. Recitation audio: gita/gita. Gujarati and Hindi simple meanings and chapter summaries are written for this app; transliteration is generated. Free and open; not affiliated with any publisher.</div></footer>
+<footer><div class="wrap">Sanskrit text: public domain. English: Swami Sivananda's translation, via the open <a href="https://github.com/gita/gita">gita/gita</a> dataset. Recitation audio: gita/gita (original voice); male voice: Brahma Shri Narendra Kapre, courtesy The Matheson Trust. Gujarati and Hindi simple meanings and chapter summaries are written for this app; transliteration is generated. Free and open; not affiliated with any publisher.</div></footer>
 <audio id="aud" preload="none"></audio>
 
 <script>
@@ -280,7 +280,8 @@ const AB=/(\.web\.app|\.firebaseapp\.com)$/.test(location.hostname)?"https://kau
 const src=v=>D.chapters[v.c-1].av?`${AB}ch${v.c}-${st.voice}${st.music?"m":""}.mp3`:`${AB}ch${v.c}.mp3`;
 function setBtns(){document.querySelectorAll('[data-act=play]').forEach(b=>{const on=cur&&b.closest("[data-k]")?.dataset.k===key(cur)&&!aud.paused;b.innerHTML=on?I.pause:I.play})}
 function speak(v){try{const u=new SpeechSynthesisUtterance(v.sa.replace(/॥.*॥/g,""));u.lang="hi-IN";u.rate=.8;u.onend=ended;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function startAt(v){try{aud.currentTime=v.a[0]}catch(e){}aud.play().then(setBtns).catch(()=>speak(v))}
+const span=v=>st.voice==="m"&&v.am?v.am:v.a;
+function startAt(v){try{aud.currentTime=span(v)[0]}catch(e){}aud.play().then(setBtns).catch(()=>speak(v))}
 function playV(v,times){cur=v;left=times;const s=src(v);
   if(!aud.src.endsWith(s)){aud.src=s;aud.addEventListener("loadedmetadata",()=>startAt(v),{once:true});aud.load()}else startAt(v)}
 let fin=false;
@@ -290,7 +291,7 @@ function ended(){const k=key(cur);st.listens[k]=(st.listens[k]||0)+1;save();
   if(--left>0){startAt(cur);return}
   if(queue.length){const v=queue.shift();playV(v,1);if(!queue.length)queueCh=0;return}
   setBtns();if(queueCh===0&&$("playCh"))$("playCh").textContent=t("playCh")}
-aud.addEventListener("timeupdate",()=>{if(cur&&!aud.paused&&aud.currentTime>=cur.a[1])finish()});
+aud.addEventListener("timeupdate",()=>{if(cur&&!aud.paused&&aud.currentTime>=span(cur)[1])finish()});
 aud.addEventListener("ended",finish);aud.addEventListener("play",setBtns);aud.addEventListener("pause",setBtns);
 aud.addEventListener("error",()=>{if(cur&&aud.getAttribute("src"))speak(cur)});
 

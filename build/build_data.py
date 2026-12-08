@@ -57,6 +57,7 @@ def load_tsv(path, ncols):
     return rows
 
 AUD = json.load(open(os.path.join(HERE, "audio_offsets.json")))
+MOFF = json.load(open(os.path.join(HERE, "male_offsets.json"))) if os.path.exists(os.path.join(HERE, "male_offsets.json")) else {}
 chap_rows = load_tsv(os.path.join(HERE, "chapters.tsv"), 8)
 chapters = []
 for n in range(1, 19):
@@ -86,7 +87,7 @@ for v in sorted(verses, key=lambda x: x["id"]):
     def tr(s, to):
         return transliterate(s, sanscript.DEVANAGARI, to)
     out_verses.append({
-        "c": c, "v": n, "spk": cur, "a": AUD[str(c)][str(n)],
+        "c": c, "v": n, "spk": cur, "a": AUD[str(c)][str(n)], "am": MOFF.get(str(c), {}).get(str(n)),
         "head": head, "head_gu": tr(head, sanscript.GUJARATI) if head else None,
         "head_iast": tr(head, sanscript.IAST) if head else None,
         "sa": sa, "gu_script": tr(sa, sanscript.GUJARATI),
