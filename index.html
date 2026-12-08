@@ -275,7 +275,9 @@ function renderSaved(){
 
 /* audio */
 const aud=$("aud");let cur=null,left=0,queue=[],queueCh=0;
-const src=v=>D.chapters[v.c-1].av?`audio/ch${v.c}-${st.voice}${st.music?"m":""}.mp3`:`audio/ch${v.c}.mp3`;
+// On Firebase (gitapath.web.app) the audio streams from GitHub Pages to stay inside Firebase's free daily transfer.
+const AB=/(\.web\.app|\.firebaseapp\.com)$/.test(location.hostname)?"https://kaushalsheth0511.github.io/Gitapath/audio/":"audio/";
+const src=v=>D.chapters[v.c-1].av?`${AB}ch${v.c}-${st.voice}${st.music?"m":""}.mp3`:`${AB}ch${v.c}.mp3`;
 function setBtns(){document.querySelectorAll('[data-act=play]').forEach(b=>{const on=cur&&b.closest("[data-k]")?.dataset.k===key(cur)&&!aud.paused;b.innerHTML=on?I.pause:I.play})}
 function speak(v){try{const u=new SpeechSynthesisUtterance(v.sa.replace(/॥.*॥/g,""));u.lang="hi-IN";u.rate=.8;u.onend=ended;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function startAt(v){try{aud.currentTime=v.a[0]}catch(e){}aud.play().then(setBtns).catch(()=>speak(v))}

@@ -26,3 +26,6 @@ Static files only. Serve the folder with any web server, or turn on GitHub Pages
 
 ## Audio versions
 Each chapter has four files: `chN-f` (original voice only), `chN-fm` (original voice + soft music), `chN-m` (male voice only), `chN-mm` (male voice + soft music). Voice and music were split with the open MDX-Net vocal model (`build/separate_fast.py`, `build/sep_all.py`); the male voice is the same recitation pitched one octave lower with formants lowered 3 semitones (`build/mix_chapters.py`). Music is mixed at about −10 dB.
+
+## Firebase Hosting (gitapath.web.app)
+`firebase.json` deploys the app shell and data only; on *.web.app the app streams audio from GitHub Pages (`https://kaushalsheth0511.github.io/Gitapath/audio/`), so GitHub Pages must stay enabled. Deploy with `firebase deploy --only hosting`.
