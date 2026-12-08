@@ -152,15 +152,20 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 .vl{font-family:"Tiro Devanagari Sanskrit","Noto Serif Gujarati",serif;font-size:17px}
 .vm{font-size:15px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tick{color:#1f8a5b;font-weight:800}
+.tv{border-left:4px solid var(--gold);background:var(--blue2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:16px;color:var(--ink)}
+.tv b{display:block;font:700 14px "Baloo 2","Baloo Bhai 2",sans-serif;color:light-dark(#8a5a00,#f3c969)}
+.tv a{color:inherit;font-weight:700}
+.tvlink{display:inline-flex;margin:10px 0 0;text-decoration:none}
 input[type=search]{width:100%;font-size:18px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);margin-top:20px}
 .empty{color:var(--soft);padding:24px 0}
 .note{font-size:15px;color:var(--ink);background:var(--blue2);border-radius:10px;padding:6px 10px;margin-top:6px;white-space:pre-wrap}
 footer{color:var(--soft);font-size:14px;padding:20px 0 30px;border-top:1px solid var(--line);margin-top:20px}
 footer a{color:inherit}
 </style>
-<section id="v-chapters" class="hide"><div class="wrap"><h1 style="font-size:clamp(30px,5vw,44px);margin-top:22px" data-s="chapters18"></h1><div class="grid" id="chGrid"></div></div></section>
+<section id="v-chapters" class="hide"><div class="wrap"><h1 style="font-size:clamp(30px,5vw,44px);margin-top:22px" data-s="chapters18"></h1><a class="pill tvlink" href="#trivia" data-s="triv"></a><div class="grid" id="chGrid"></div></div></section>
 <section id="v-chapter" class="hide"><div class="chead"><div class="wrap" id="chHead"></div></div><div class="wrap"><div class="row"><button class="big" id="playCh"></button></div><ul class="vlist" id="chList"></ul></div></section>
 <section id="v-search" class="hide"><div class="wrap"><label for="q" class="hide">Search</label><input type="search" id="q" autocomplete="off"><ul class="vlist" id="qList"></ul></div></section>
+<section id="v-trivia" class="hide"><div class="wrap"><h1 style="font-size:clamp(30px,5vw,44px);margin-top:22px" data-s="triv"></h1><div id="tvList" style="margin-bottom:30px"></div></div></section>
 <section id="v-prasad" class="hide"><div class="wrap" id="prBody"></div></section>
 <section id="v-saved" class="hide"><div class="wrap"><h1 style="font-size:clamp(30px,5vw,44px);margin-top:22px" data-s="saved"></h1><ul class="vlist" id="savedList"></ul></div></section>
 </main>
@@ -170,11 +175,11 @@ footer a{color:inherit}
 <script>
 {
 const S={
-  gu:{today:"આજે",chapters:"અધ્યાય",search:"શોધો",saved:"સાચવેલા",streak:"દિવસ",learned:"શીખ્યા",chapters18:"ગીતાના ૧૮ અધ્યાય",tag:"રોજ એક શ્લોક",lesson:"આજનો શ્લોક",meaning:"સરળ અર્થ",listen:"સાંભળો",times:"વાર",learnedBtn:"મેં શીખી લીધો",learnedOk:"શીખી લીધો",next:"આગળ",prev:"પાછળ",more:"હજી એક શ્લોક",doneToday:"શાબાશ! આજનો શ્લોક પૂરો. કાલે ફરી મળીએ.",note:"મારી નોંધ",save:"સાચવો",saved1:"સાચવ્યું",pr:"પ્રસાદ",vf:"મૂળ અવાજ",vm:"પુરુષ અવાજ",mus:"સંગીત",eng:"English translation (Swami Sivananda)",soon:"ગુજરાતી અર્થ ટૂંક સમયમાં — નીચે અંગ્રેજી અનુવાદ જુઓ.",playCh:"આખો અધ્યાય સાંભળો",stop:"રોકો",verses:"શ્લોક",heard:"સાંભળ્યું",q:"શ્લોક, શબ્દ કે અર્થ લખો… (દા.ત. કર્મ, 2.47)",none:"કંઈ મળ્યું નહીં.",noSaved:"હજી કંઈ સાચવ્યું નથી. કોઈ પણ શ્લોક પર ☆ દબાવો.",chap:"અધ્યાય",begin:"નવો અધ્યાય શરૂ થાય છે",all:"બધા શ્લોક",
+  gu:{today:"આજે",chapters:"અધ્યાય",search:"શોધો",saved:"સાચવેલા",streak:"દિવસ",learned:"શીખ્યા",chapters18:"ગીતાના ૧૮ અધ્યાય",tag:"રોજ એક શ્લોક",lesson:"આજનો શ્લોક",meaning:"સરળ અર્થ",listen:"સાંભળો",times:"વાર",learnedBtn:"મેં શીખી લીધો",learnedOk:"શીખી લીધો",next:"આગળ",prev:"પાછળ",more:"હજી એક શ્લોક",doneToday:"શાબાશ! આજનો શ્લોક પૂરો. કાલે ફરી મળીએ.",note:"મારી નોંધ",save:"સાચવો",saved1:"સાચવ્યું",pr:"પ્રસાદ",triv:"જાણવા જેવું અને કથાઓ",tyuse:"ક્યારે બોલાય છે",tystory:"કથા",tyfact:"જાણવા જેવું",vf:"મૂળ અવાજ",vm:"પુરુષ અવાજ",mus:"સંગીત",eng:"English translation (Swami Sivananda)",soon:"ગુજરાતી અર્થ ટૂંક સમયમાં — નીચે અંગ્રેજી અનુવાદ જુઓ.",playCh:"આખો અધ્યાય સાંભળો",stop:"રોકો",verses:"શ્લોક",heard:"સાંભળ્યું",q:"શ્લોક, શબ્દ કે અર્થ લખો… (દા.ત. કર્મ, 2.47)",none:"કંઈ મળ્યું નહીં.",noSaved:"હજી કંઈ સાચવ્યું નથી. કોઈ પણ શ્લોક પર ☆ દબાવો.",chap:"અધ્યાય",begin:"નવો અધ્યાય શરૂ થાય છે",all:"બધા શ્લોક",
     spk:{krishna:"શ્રીકૃષ્ણ કહે છે",arjuna:"અર્જુન કહે છે",sanjaya:"સંજય કહે છે",dhritarashtra:"ધૃતરાષ્ટ્ર કહે છે"}},
-  hi:{today:"आज",chapters:"अध्याय",search:"खोजें",saved:"सहेजे",streak:"दिन",learned:"सीखे",chapters18:"गीता के १८ अध्याय",tag:"रोज़ एक श्लोक",lesson:"आज का श्लोक",meaning:"सरल अर्थ",listen:"सुनें",times:"बार",learnedBtn:"मैंने सीख लिया",learnedOk:"सीख लिया",next:"आगे",prev:"पीछे",more:"एक और श्लोक",doneToday:"शाबाश! आज का श्लोक पूरा। कल फिर मिलेंगे।",note:"मेरी टिप्पणी",save:"सहेजें",saved1:"सहेजा",pr:"प्रसाद",vf:"मूल आवाज़",vm:"पुरुष आवाज़",mus:"संगीत",eng:"English translation (Swami Sivananda)",soon:"हिंदी अर्थ जल्द आ रहा है — नीचे अंग्रेज़ी अनुवाद देखें।",playCh:"पूरा अध्याय सुनें",stop:"रोकें",verses:"श्लोक",heard:"सुना",q:"श्लोक, शब्द या अर्थ लिखें… (जैसे कर्म, 2.47)",none:"कुछ नहीं मिला।",noSaved:"अभी कुछ सहेजा नहीं। किसी भी श्लोक पर ☆ दबाएँ।",chap:"अध्याय",begin:"नया अध्याय शुरू होता है",all:"सभी श्लोक",
+  hi:{today:"आज",chapters:"अध्याय",search:"खोजें",saved:"सहेजे",streak:"दिन",learned:"सीखे",chapters18:"गीता के १८ अध्याय",tag:"रोज़ एक श्लोक",lesson:"आज का श्लोक",meaning:"सरल अर्थ",listen:"सुनें",times:"बार",learnedBtn:"मैंने सीख लिया",learnedOk:"सीख लिया",next:"आगे",prev:"पीछे",more:"एक और श्लोक",doneToday:"शाबाश! आज का श्लोक पूरा। कल फिर मिलेंगे।",note:"मेरी टिप्पणी",save:"सहेजें",saved1:"सहेजा",pr:"प्रसाद",triv:"जानने योग्य और कथाएँ",tyuse:"कब बोला जाता है",tystory:"कथा",tyfact:"जानने योग्य",vf:"मूल आवाज़",vm:"पुरुष आवाज़",mus:"संगीत",eng:"English translation (Swami Sivananda)",soon:"हिंदी अर्थ जल्द आ रहा है — नीचे अंग्रेज़ी अनुवाद देखें।",playCh:"पूरा अध्याय सुनें",stop:"रोकें",verses:"श्लोक",heard:"सुना",q:"श्लोक, शब्द या अर्थ लिखें… (जैसे कर्म, 2.47)",none:"कुछ नहीं मिला।",noSaved:"अभी कुछ सहेजा नहीं। किसी भी श्लोक पर ☆ दबाएँ।",chap:"अध्याय",begin:"नया अध्याय शुरू होता है",all:"सभी श्लोक",
     spk:{krishna:"श्रीकृष्ण कहते हैं",arjuna:"अर्जुन कहते हैं",sanjaya:"संजय कहते हैं",dhritarashtra:"धृतराष्ट्र कहते हैं"}},
-  en:{today:"Today",chapters:"Chapters",search:"Search",saved:"Saved",streak:"day streak",learned:"learned",chapters18:"The 18 chapters of the Gita",tag:"One shloka a day",lesson:"Today's shloka",meaning:"Simple meaning",listen:"Listen",times:"×",learnedBtn:"I learned it",learnedOk:"Learned",next:"Next",prev:"Previous",more:"One more shloka",doneToday:"Well done! Today's shloka is complete. See you tomorrow.",note:"My note",save:"Save",saved1:"Saved",pr:"Prasadam",vf:"Original voice",vm:"Male voice",mus:"Music",eng:"Translation (Swami Sivananda)",soon:"",playCh:"Listen to whole chapter",stop:"Stop",verses:"verses",heard:"heard",q:"Type a word, meaning or verse number… (e.g. karma, 2.47)",none:"Nothing found.",noSaved:"Nothing saved yet. Tap ☆ on any shloka.",chap:"Chapter",begin:"A new chapter begins",all:"All verses",
+  en:{today:"Today",chapters:"Chapters",search:"Search",saved:"Saved",streak:"day streak",learned:"learned",chapters18:"The 18 chapters of the Gita",tag:"One shloka a day",lesson:"Today's shloka",meaning:"Simple meaning",listen:"Listen",times:"×",learnedBtn:"I learned it",learnedOk:"Learned",next:"Next",prev:"Previous",more:"One more shloka",doneToday:"Well done! Today's shloka is complete. See you tomorrow.",note:"My note",save:"Save",saved1:"Saved",pr:"Prasadam",triv:"Trivia & stories",tyuse:"When it is recited",tystory:"Story",tyfact:"Did you know?",vf:"Original voice",vm:"Male voice",mus:"Music",eng:"Translation (Swami Sivananda)",soon:"",playCh:"Listen to whole chapter",stop:"Stop",verses:"verses",heard:"heard",q:"Type a word, meaning or verse number… (e.g. karma, 2.47)",none:"Nothing found.",noSaved:"Nothing saved yet. Tap ☆ on any shloka.",chap:"Chapter",begin:"A new chapter begins",all:"All verses",
     spk:{krishna:"Krishna says",arjuna:"Arjuna says",sanjaya:"Sanjaya says",dhritarashtra:"Dhritarashtra says"}}
 };
 const K="gitapath.v1";
@@ -190,7 +195,7 @@ const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const GD="૦૧૨૩૪૫૬૭૮૯",DD="०१२३४५६७८९";
 const num=n=>st.lang==="gu"?String(n).replace(/\d/g,d=>GD[d]):st.lang==="hi"?String(n).replace(/\d/g,d=>DD[d]):String(n);
 const I={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4l-5.5 2.9 1-6.2L3 9.7l6.2-.9z"/></svg>',starF:'<svg viewBox="0 0 24 24" fill="#e5b53a" stroke="#c9941a" stroke-width="2"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4l-5.5 2.9 1-6.2L3 9.7l6.2-.9z"/></svg>',rep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>'};
-let D=null,V=[],byKey={};
+let D=null,V=[],byKey={},TV=[],autoNext=false;
 const key=v=>v.c+"."+v.v;
 
 function streak(){const days=new Set(Object.values(st.done));let d=new Date(),n=0;if(!days.has(ymd(d)))d.setDate(d.getDate()-1);while(days.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -222,6 +227,7 @@ function verseCard(v,opts={}){
   <label class="mus"><input type="checkbox" data-act="music" ${st.music?"checked":""}> ${esc(t("mus"))}</label></div>`:""}
   <div class="listens">${esc(t("heard"))}: ${num(n)} ${esc(t("times"))}</div></div>
   ${meaningHTML(v)}
+  ${tvHTML(key(v))}
   ${window.PR?PR.cardHTML(v):""}
   <div class="row">${opts.lesson?`<button class="big ${st.done[k]?"done":""}" data-act="learn">${st.done[k]?"✓ "+esc(t("learnedOk")):esc(t("learnedBtn"))}</button>`:`<button class="pill ${st.done[k]?"":"ghost"}" data-act="learn">${st.done[k]?"✓ "+esc(t("learnedOk")):esc(t("learnedBtn"))}</button>`}
   <button class="pill" data-act="mark" aria-pressed="${!!marked}" aria-label="Bookmark">${marked?I.starF:I.star}</button>
@@ -250,12 +256,16 @@ function renderChapters(){
   $("chGrid").innerHTML=D.chapters.map(c=>{const d=V.filter(v=>v.c===c.n&&st.done[key(v)]).length;
   return `<a class="ch" href="#ch-${c.n}"><span class="n">${num(c.n)}</span><h3>${esc(c.title[st.lang])}</h3><div class="sa">${esc(st.script==="gu"?c.gu_script:st.script==="ro"?c.iast:c.sa)}</div><div class="bar"><i style="width:${(d/c.count*100).toFixed(1)}%"></i></div><div class="meta">${num(d)} / ${num(c.count)} ${esc(t("learned"))}</div></a>`}).join("");
 }
+function tvHTML(k){return TV.filter(x=>x.k===k).map(x=>`<div class="tv"><b>${esc(t("ty"+x.type))}</b>${esc(x[st.lang]||x.en)}</div>`).join("")}
+function renderTrivia(){$("tvList").innerHTML=TV.map(x=>{const ch=x.k.startsWith("ch"),c=ch?+x.k.slice(2):+x.k.split(".")[0],vv=ch?0:+x.k.split(".")[1];
+  const href=ch?`#ch-${c}`:`#v-${c}-${vv}`,lab=ch?`${t("chap")} ${num(c)}`:`${num(c)}.${num(vv)}`;
+  return `<div class="tv"><b>${esc(t("ty"+x.type))} · <a href="${href}">${esc(lab)}</a></b>${esc(x[st.lang]||x.en)}</div>`}).join("")}
 function line1(v){const s=st.script==="gu"?v.gu_script:st.script==="ro"?v.iast:v.sa;return s.split("\n")[0]}
 function rowHTML(v,extra=""){const k=key(v);const m=st.lang==="en"?v.en:(v[st.lang]||v.en);
   return `<li><a href="#v-${v.c}-${v.v}"><span class="vn">${num(v.c)}.${num(v.v)}</span><span><div class="vl">${esc(line1(v))}</div><div class="vm">${esc(m)}</div>${extra}</span><span class="tick">${st.done[k]?"✓":""}${st.marks[k]?" ★":""}</span></a></li>`}
 function renderChapter(n){
   const c=D.chapters[n-1];if(!c)return go("chapters");
-  $("chHead").innerHTML=`<div class="crumb" style="margin:0 0 8px"><a href="#chapters" style="color:#fff">${esc(t("chapters"))}</a></div><div class="sa">${esc(st.script==="gu"?c.gu_script:st.script==="ro"?c.iast:c.sa)}</div><h1>${num(n)}. ${esc(c.title[st.lang])}</h1><p>${esc(c.summary[st.lang])}</p>`;
+  $("chHead").innerHTML=`<div class="crumb" style="margin:0 0 8px"><a href="#chapters" style="color:#fff">${esc(t("chapters"))}</a></div><div class="sa">${esc(st.script==="gu"?c.gu_script:st.script==="ro"?c.iast:c.sa)}</div><h1>${num(n)}. ${esc(c.title[st.lang])}</h1><p>${esc(c.summary[st.lang])}</p>${tvHTML("ch"+n)}`;
   $("playCh").textContent=queue.length&&queueCh===n?t("stop"):t("playCh");$("playCh").dataset.ch=n;
   $("chList").innerHTML=V.filter(v=>v.c===n).map(v=>rowHTML(v)).join("");
 }
@@ -323,25 +333,29 @@ function chrome(){
   $("tagline").textContent=t("tag");
   document.querySelectorAll("#langSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===st.lang));
 }
-const views=["today","verse","chapters","chapter","search","saved","prasad"];
+const views=["today","verse","chapters","chapter","search","saved","prasad","trivia"];
 function show(name,tab){views.forEach(x=>$("v-"+x).classList.toggle("hide",x!==name));document.querySelectorAll(".tabs a").forEach(a=>a.dataset.t===tab?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
 function go(h){location.hash=h}
 function route(){
   chrome();if(!D)return;const h=location.hash.slice(1)||"today";let m;
-  if((m=h.match(/^v-(\d+)-(\d+)$/))){show("verse","chapters");renderVerse(+m[1],+m[2])}
+  if((m=h.match(/^v-(\d+)-(\d+)$/))){show("verse","chapters");renderVerse(+m[1],+m[2]);
+    if(autoNext){autoNext=false;const nv=byKey[m[1]+"."+m[2]];if(nv){queue=[];queueCh=0;playV(nv,st.rep)}}}
   else if((m=h.match(/^ch-(\d+)$/))){show("chapter","chapters");renderChapter(+m[1])}
   else if(h==="chapters"){show("chapters","chapters");renderChapters()}
   else if(h==="search"){show("search","search");renderSearch()}
   else if(h==="saved"){show("saved","saved");renderSaved()}
+  else if(h==="trivia"){show("trivia","chapters");renderTrivia()}
   else if(h==="prasadam"){show("prasad","prasad");window.PR?.render()}
   else{show("today","today");renderToday()}
   setBtns();
 }
+document.addEventListener("click",e=>{if(e.target.closest("a.nextb,.nav2 a"))autoNext=true},true);
 window.GP={st,save,esc,num,t,today,ymd,key,route,byKey,V:()=>V,D:()=>D};
 // remember the last screen so the home-screen app reopens where it was left
 window.addEventListener("hashchange",()=>{st.last=location.hash;save();route();window.scrollTo(0,0)});
 if(!location.hash&&st.last&&st.last!=="#today")history.replaceState(null,"",st.last);
 chrome();
+fetch("trivia.json").then(r=>r.json()).then(x=>{TV=x;if(D)route()}).catch(()=>{});
 fetch("gita.json").then(r=>r.json()).then(d=>{D=d;V=d.verses;V.forEach(v=>byKey[key(v)]=v);window.PR?.init();route()}).catch(()=>{$("todayBody").innerHTML='<p class="empty">Could not load the verses. Please reload.</p>'});
 if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
 }
