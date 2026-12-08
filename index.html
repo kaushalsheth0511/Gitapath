@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gita Path</title>
+<meta name="claude:search" content="A free family app for learning the Bhagavad Gita one shloka a day. Each verse has Sanskrit recitation audio with repeat, the text in Devanagari, Gujarati or Roman script, and a simple meaning in Gujarati, Hindi or English. It has 18 chapters, a daily lesson with a streak, search, bookmarks and personal notes, in deep Krishna blue with saffron and gold.">
+<meta name="theme-color" content="#123a78">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Baloo+Bhai+2:wght@500;700&family=Tiro+Devanagari+Sanskrit&family=Noto+Serif+Gujarati:wght@500&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for children and family: warm, festive, calm enough for scripture
+   IDEA a painted pothi from a temple: Krishna-blue sky band, saffron cloth, gold edges, one shloka per page
+   PICTURE the chariot at Kurukshetra at sunrise on Today; the shloka card itself is the working picture
+   COLOUR Krishna blue #123a78 dominant, saffron #f0831e support, gold #e5b53a accent, white ground; night #0b1630
+   TYPE Baloo 2 / Baloo Bhai 2 for headings, Tiro Devanagari Sanskrit + Noto Serif Gujarati for shlokas, Mukta body
+   LAYOUT header + tabs; Today = scene band then lesson card; phone: same order, bottom tab bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1630);--ink:light-dark(#18213a,#eef1fb);--soft:light-dark(#5a6482,#a9b3d3);--blue:light-dark(#123a78,#1d4f9e);--blue2:light-dark(#e8eefb,#14244a);--saff:light-dark(#f0831e,#f59a45);--saff2:light-dark(#fff1e2,#2a1f17);--gold:#e5b53a;--line:light-dark(#e3e7f1,#22325c);--card:light-dark(#fff,#101f42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,"Baloo Bhai 2",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Baloo 2","Baloo Bhai 2",sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,4vw)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--blue);color:#fff;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;margin-right:auto}
+.brand b{font:800 24px/1 "Baloo 2",sans-serif}
+.brand small{display:block;font-size:13px;opacity:.8}
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:#fff;border-radius:999px;padding:6px 12px;min-height:38px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1a1405;font-weight:700}
+.tabs{display:flex;gap:4px}
+.tabs a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:600;display:flex;gap:6px;align-items:center}
+.tabs a[aria-current=page]{background:rgba(255,255,255,.16)}
+.tabs svg{width:20px;height:20px}
+@media(max-width:700px){.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--blue);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:6}.tabs a{flex-direction:column;gap:0;font-size:13px;padding:6px 10px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#today"><svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f0831e"/><circle cx="32" cy="32" r="19" fill="none" stroke="#fff" stroke-width="4"/><g stroke="#fff" stroke-width="3"><path d="M32 13v38M13 32h38M18.6 18.6l26.8 26.8M45.4 18.6 18.6 45.4"/></g><circle cx="32" cy="32" r="6" fill="#123a78"/></svg><span><b>Gita Path</b><small id="tagline">રોજ એક શ્લોક</small></span></a>
+  <div class="seg" role="group" aria-label="Meaning language" id="langSeg"><button data-l="gu">ગુજ</button><button data-l="hi">हिं</button><button data-l="en">En</button></div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#today" data-t="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span data-s="today"></span></a>
+    <a href="#chapters" data-t="chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z"/></svg><span data-s="chapters"></span></a>
+    <a href="#search" data-t="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span data-s="search"></span></a>
+    <a href="#saved" data-t="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-s="saved"></span></a>
+  </nav>
+</div></header>
+
+<style>
+.scene{background:linear-gradient(#123a78,#2a5aa8 55%,#f6b25a);position:relative;height:clamp(170px,30vw,250px);overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.stats{position:absolute;left:0;right:0;bottom:12px}
+.stats .wrap{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:rgba(11,22,48,.72);color:#fff;border-radius:14px;padding:6px 14px;font-size:15px;backdrop-filter:blur(2px)}
+.chip b{font:800 22px/1 "Baloo 2",sans-serif;color:var(--gold);margin-right:4px}
+#loading{padding:40px 0;color:var(--soft)}
+</style>
+<main id="app">
+<section id="v-today">
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 800 250" preserveAspectRatio="xMidYMax slice">
+      <defs><radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4c9"/><stop offset=".6" stop-color="#ffd36b"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+      <g id="horse"><path d="M0 0c18-6 52-6 64 0 6 3 6 14 0 18-14 6-50 6-64 0-5-4-5-15 0-18z" fill="#fff"/><path d="M58 2l14-26c4-6 12-6 15-1l3 7-9 4-8 22z" fill="#fff"/><path d="M71-26l10-3 6 3-2 5z" fill="#d9dfe9"/><path d="M60-20c3 6 3 14 0 22" stroke="#e5b53a" stroke-width="4" fill="none"/><g stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M6 16l-6 26M18 17l4 25M50 17l-4 25M60 15l10 22"/></g><path d="M-2 4c-10 2-14 12-12 22" stroke="#d9dfe9" stroke-width="5" fill="none" stroke-linecap="round"/></g></defs>
+      <circle cx="560" cy="150" r="120" fill="url(#sun)"/>
+      <path d="M0 205q200-30 400-8t400-6v60H0z" fill="#c8732a" opacity=".55"/>
+      <path d="M0 222q220-18 420-4t380-6v40H0z" fill="#8f4b1c"/>
+      <g fill="#0e2b5c" opacity=".55"><path d="M40 205v-40l18 8-18 8M90 206v-52l20 9-20 9M680 204v-46l20 9-20 9M735 205v-36l16 7-16 7"/></g>
+      <g transform="translate(250 168)"><use href="#horse"/><use href="#horse" x="-38" y="6" opacity=".9"/></g>
+      <g transform="translate(390 120)">
+        <path d="M0 40h120l-10 40H8z" fill="#e5b53a"/><path d="M8 80h102" stroke="#9c6b10" stroke-width="4"/>
+        <path d="M100 40V-60" stroke="#7a4b14" stroke-width="5"/><path d="M100-60l46 12-46 14z" fill="#f0831e"/><circle cx="114" cy="-47" r="5" fill="#fff"/>
+        <path d="M-60 62q30-30 70-28" stroke="#3d2a10" stroke-width="2" fill="none"/>
+        <circle cx="20" cy="-4" r="11" fill="#2d63c8"/><path d="M6 40c0-24 4-36 14-36s14 12 14 36z" fill="#f2c230"/><path d="M14-14c4-14 14-16 20-10-6 0-10 4-12 10z" fill="#1f8a6a"/><circle cx="31" cy="-22" r="4" fill="#123a78"/>
+        <circle cx="66" cy="-6" r="11" fill="#e0a57a"/><path d="M50 40c0-24 5-38 16-38s16 14 16 38z" fill="#fff"/><path d="M56-15h20l-3-8h-14z" fill="#e5b53a"/>
+        <g transform="translate(60 78)"><circle r="30" fill="#6b3c10"/><circle r="22" fill="none" stroke="#e5b53a" stroke-width="4"/><g stroke="#e5b53a" stroke-width="3"><path d="M0-22v44M-22 0h44M-15.5-15.5l31 31M15.5-15.5l-31 31"/></g><circle r="5" fill="#e5b53a"/></g>
+      </g>
+    </svg>
+    <div class="stats"><div class="wrap"><span class="chip"><b id="stStreak">0</b><span data-s="streak"></span></span><span class="chip"><b id="stDone">0</b><span data-s="learned"></span> / 701</span></div></div>
+  </div>
+  <div class="wrap" id="todayBody"><p id="loading">Loading the Gita…</p></div>
+</section>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);margin:18px 0;box-shadow:0 2px 0 var(--line)}
+.lesson-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:22px}
+.lesson-h h2{font-size:clamp(28px,5vw,40px)}
+.ref{font:700 15px "Baloo 2",sans-serif;color:var(--saff)}
+.spk{display:inline-flex;align-items:center;gap:6px;background:var(--saff2);color:light-dark(#8a4508,#ffc58a);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:600}
+.spk.krishna{background:var(--blue2);color:light-dark(#123a78,#a9c4ff)}
+.sloka{font-family:"Tiro Devanagari Sanskrit","Noto Serif Gujarati",serif;font-size:clamp(22px,3.6vw,28px);line-height:1.75;text-align:center;white-space:pre-line;margin:16px 0 6px;color:light-dark(#0f2a5c,#f3e3b5)}
+.sloka.gu{font-family:"Noto Serif Gujarati",serif}
+.sloka.ro{font-family:Mukta,sans-serif;font-style:italic;font-size:clamp(19px,3vw,23px)}
+.translit{text-align:center;color:var(--soft);font-style:italic;white-space:pre-line;font-size:16px;margin:0 0 10px}
+.player{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.play{width:64px;height:64px;border-radius:50%;border:0;background:var(--saff);color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 color-mix(in srgb,var(--saff) 60%,#000)}
+.play:active{transform:translateY(2px);box-shadow:0 2px 0 color-mix(in srgb,var(--saff) 60%,#000)}
+.play svg{width:28px;height:28px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.pill[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pill svg{width:18px;height:18px}
+.aset{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;width:100%}
+.aset .seg{background:var(--blue2)}.aset .seg .pill{border:0;min-height:38px;background:none;color:inherit}.aset .seg .pill[aria-pressed=true]{background:var(--blue);color:#fff}
+.mus{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}.mus input{width:22px;height:22px;accent-color:var(--saff)}
+.big.nextb{margin-left:auto;text-decoration:none;background:var(--saff);color:#fff;display:inline-flex;align-items:center}
+.listens{font-size:14px;color:var(--soft);width:100%;text-align:center}
+.meaning{background:var(--saff2);border-radius:16px;padding:14px 18px;font-size:19px;line-height:1.6;margin-top:10px}
+.meaning h3{font-size:16px;color:var(--saff);margin-bottom:4px}
+.meaning.gu{font-family:"Baloo Bhai 2",Mukta,sans-serif;font-weight:500}
+.eng{margin-top:12px;font-size:16px;color:var(--soft)}
+.eng summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:32px}
+:root[data-theme=dark] .eng summary,.eng summary{color:light-dark(#123a78,#a9c4ff)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.big{border:0;background:var(--blue);color:#fff;border-radius:14px;padding:12px 22px;font:700 18px "Baloo 2",sans-serif;min-height:52px}
+.big.done{background:#1f8a5b}
+.ghost{background:none;border:2px solid var(--line);color:var(--ink)}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:10px;font:16px Mukta,sans-serif;background:var(--bg);color:var(--ink);margin-top:10px}
+.ctx{color:var(--soft);font-size:16px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin:6px 0 24px}
+.crumb{margin-top:18px;font-size:15px}.crumb a{color:light-dark(#123a78,#a9c4ff)}
+</style>
+<section id="v-verse" class="hide"><div class="wrap" id="verseBody"></div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin:18px 0 30px}
+.ch{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--card)}
+.ch:hover{border-color:var(--saff)}
+.ch .n{font:800 30px/1 "Baloo 2",sans-serif;color:var(--saff);float:right}
+.ch h3{font-size:20px}.ch .sa{font-family:"Tiro Devanagari Sanskrit","Noto Serif Gujarati",serif;color:var(--soft);font-size:15px}
+.bar{height:8px;border-radius:9px;background:var(--blue2);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.meta{font-size:14px;color:var(--soft);margin-top:4px}
+.chead{background:var(--blue);color:#fff;padding:22px 0}
+.chead h1{font-size:clamp(30px,5vw,44px)}.chead p{max-width:68ch;margin:8px 0 0;opacity:.95}
+.chead .sa{font-family:"Tiro Devanagari Sanskrit","Noto Serif Gujarati",serif;color:var(--gold);font-size:20px}
+.vlist{list-style:none;padding:0;margin:16px 0 30px}
+.vlist a{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 8px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.vlist a:hover{background:var(--blue2)}
+.vn{font:800 20px "Baloo 2",sans-serif;color:var(--saff);text-align:right}
+.vl{font-family:"Tiro Devanagari Sanskrit","Noto Serif Gujarati",serif;font-size:17px}
+.vm{font-size:15px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tick{color:#1f8a5b;font-weight:800}
+input[type=search]{width:100%;font-size:18px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);margin-top:20px}
+.empty{color:var(--soft);padding:24px 0}
+.note{font-size:15px;color:var(--ink);background:var(--blue2);border-radius:10px;padding:6px 10px;margin-top:6px;white-space:pre-wrap}
+footer{color:var(--soft);font-size:14px;padding:20px 0 30px;border-top:1px solid var(--line);margin-top:20px}
+footer a{color:inherit}
+</style>
+<section id="v-chapters" class="hide"><div class="wrap"><h1 style="font-size:clamp(30px,5vw,44px);margin-top:22px" data-s="chapters18"></h1><div class="grid" id="chGrid"></div></div></section>
+<section id="v-chapter" class="hide"><div class="chead"><div class="wrap" id="chHead"></div></div><div class="wrap"><div class="row"><button class="big" id="playCh"></button></div><ul class="vlist" id="chList"></ul></div></section>
+<section id="v-search" class="hide"><div class="wrap"><label for="q" class="hide">Search</label><input type="search" id="q" autocomplete="off"><ul class="vlist" id="qList"></ul></div></section>
+<section id="v-saved" class="hide"><div class="wrap"><h1 style="font-size:clamp(30px,5vw,44px);margin-top:22px" data-s="saved"></h1><ul class="vlist" id="savedList"></ul></div></section>
+</main>
+<footer><div class="wrap">Sanskrit text: public domain. English: Swami Sivananda's translation, via the open <a href="https://github.com/gita/gita">gita/gita</a> dataset. Recitation audio: gita/gita. Gujarati and Hindi simple meanings and chapter summaries are written for this app; transliteration is generated. Free and open; not affiliated with any publisher.</div></footer>
+<audio id="aud" preload="none"></audio>
+
+<script>
+{
+const S={
+  gu:{today:"આજે",chapters:"અધ્યાય",search:"શોધો",saved:"સાચવેલા",streak:"દિવસ",learned:"શીખ્યા",chapters18:"ગીતાના ૧૮ અધ્યાય",tag:"રોજ એક શ્લોક",lesson:"આજનો શ્લોક",meaning:"સરળ અર્થ",listen:"સાંભળો",times:"વાર",learnedBtn:"મેં શીખી લીધો",learnedOk:"શીખી લીધો",next:"આગળ",prev:"પાછળ",more:"હજી એક શ્લોક",doneToday:"શાબાશ! આજનો શ્લોક પૂરો. કાલે ફરી મળીએ.",note:"મારી નોંધ",save:"સાચવો",saved1:"સાચવ્યું",vf:"મૂળ અવાજ",vm:"પુરુષ અવાજ",mus:"સંગીત",eng:"English translation (Swami Sivananda)",soon:"ગુજરાતી અર્થ ટૂંક સમયમાં — નીચે અંગ્રેજી અનુવાદ જુઓ.",playCh:"આખો અધ્યાય સાંભળો",stop:"રોકો",verses:"શ્લોક",heard:"સાંભળ્યું",q:"શ્લોક, શબ્દ કે અર્થ લખો… (દા.ત. કર્મ, 2.47)",none:"કંઈ મળ્યું નહીં.",noSaved:"હજી કંઈ સાચવ્યું નથી. કોઈ પણ શ્લોક પર ☆ દબાવો.",chap:"અધ્યાય",begin:"નવો અધ્યાય શરૂ થાય છે",all:"બધા શ્લોક",
+    spk:{krishna:"શ્રીકૃષ્ણ કહે છે",arjuna:"અર્જુન કહે છે",sanjaya:"સંજય કહે છે",dhritarashtra:"ધૃતરાષ્ટ્ર કહે છે"}},
+  hi:{today:"आज",chapters:"अध्याय",search:"खोजें",saved:"सहेजे",streak:"दिन",learned:"सीखे",chapters18:"गीता के १८ अध्याय",tag:"रोज़ एक श्लोक",lesson:"आज का श्लोक",meaning:"सरल अर्थ",listen:"सुनें",times:"बार",learnedBtn:"मैंने सीख लिया",learnedOk:"सीख लिया",next:"आगे",prev:"पीछे",more:"एक और श्लोक",doneToday:"शाबाश! आज का श्लोक पूरा। कल फिर मिलेंगे।",note:"मेरी टिप्पणी",save:"सहेजें",saved1:"सहेजा",vf:"मूल आवाज़",vm:"पुरुष आवाज़",mus:"संगीत",eng:"English translation (Swami Sivananda)",soon:"हिंदी अर्थ जल्द आ रहा है — नीचे अंग्रेज़ी अनुवाद देखें।",playCh:"पूरा अध्याय सुनें",stop:"रोकें",verses:"श्लोक",heard:"सुना",q:"श्लोक, शब्द या अर्थ लिखें… (जैसे कर्म, 2.47)",none:"कुछ नहीं मिला।",noSaved:"अभी कुछ सहेजा नहीं। किसी भी श्लोक पर ☆ दबाएँ।",chap:"अध्याय",begin:"नया अध्याय शुरू होता है",all:"सभी श्लोक",
+    spk:{krishna:"श्रीकृष्ण कहते हैं",arjuna:"अर्जुन कहते हैं",sanjaya:"संजय कहते हैं",dhritarashtra:"धृतराष्ट्र कहते हैं"}},
+  en:{today:"Today",chapters:"Chapters",search:"Search",saved:"Saved",streak:"day streak",learned:"learned",chapters18:"The 18 chapters of the Gita",tag:"One shloka a day",lesson:"Today's shloka",meaning:"Simple meaning",listen:"Listen",times:"×",learnedBtn:"I learned it",learnedOk:"Learned",next:"Next",prev:"Previous",more:"One more shloka",doneToday:"Well done! Today's shloka is complete. See you tomorrow.",note:"My note",save:"Save",saved1:"Saved",vf:"Original voice",vm:"Male voice",mus:"Music",eng:"Translation (Swami Sivananda)",soon:"",playCh:"Listen to whole chapter",stop:"Stop",verses:"verses",heard:"heard",q:"Type a word, meaning or verse number… (e.g. karma, 2.47)",none:"Nothing found.",noSaved:"Nothing saved yet. Tap ☆ on any shloka.",chap:"Chapter",begin:"A new chapter begins",all:"All verses",
+    spk:{krishna:"Krishna says",arjuna:"Arjuna says",sanjaya:"Sanjaya says",dhritarashtra:"Dhritarashtra says"}}
+};
+const K="gitapath.v1";
+const load=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}};
+const st=Object.assign({lang:"gu",script:"de",done:{},marks:{},notes:{},listens:{},rep:3,voice:"f",music:true},load());
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const t=k=>S[st.lang][k];
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const GD="૦૧૨૩૪૫૬૭૮૯",DD="०१२३४५६७८९";
+const num=n=>st.lang==="gu"?String(n).replace(/\d/g,d=>GD[d]):st.lang==="hi"?String(n).replace(/\d/g,d=>DD[d]):String(n);
+const I={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4l-5.5 2.9 1-6.2L3 9.7l6.2-.9z"/></svg>',starF:'<svg viewBox="0 0 24 24" fill="#e5b53a" stroke="#c9941a" stroke-width="2"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4l-5.5 2.9 1-6.2L3 9.7l6.2-.9z"/></svg>',rep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>'};
+let D=null,V=[],byKey={};
+const key=v=>v.c+"."+v.v;
+
+function streak(){const days=new Set(Object.values(st.done));let d=new Date(),n=0;if(!days.has(ymd(d)))d.setDate(d.getDate()-1);while(days.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+function nextLesson(){return V.find(v=>!st.done[key(v)])||V[V.length-1]}
+function doneToday(){return Object.values(st.done).filter(d=>d===today()).length}
+function stats(){$("stStreak").textContent=num(streak());$("stDone").textContent=num(Object.keys(st.done).length)}
+
+function slokaHTML(v){
+  const sc=st.script;
+  const txt=sc==="gu"?v.gu_script:sc==="ro"?v.iast:v.sa;
+  const head=v.head?(sc==="gu"?v.head_gu:sc==="ro"?v.head_iast:v.head):"";
+  return `${head?`<div class="translit" style="font-style:normal">${esc(head)}</div>`:""}<div class="sloka ${sc==="gu"?"gu":sc==="ro"?"ro":""}" lang="sa">${esc(txt)}</div>${sc!=="ro"?`<p class="translit">${esc(v.iast)}</p>`:""}`;
+}
+function meaningHTML(v){
+  const L=st.lang;let m=L==="en"?v.en:v[L];
+  const body=m?`<div class="meaning ${L}"><h3>${esc(t("meaning"))}</h3>${esc(m)}</div>`:`<div class="meaning"><h3>${esc(t("meaning"))}</h3>${esc(t("soon"))}<br>${esc(v.en)}</div>`;
+  const eng=L!=="en"&&m?`<details class="eng"><summary>${esc(t("eng"))}</summary><p>${esc(v.en)}</p></details>`:"";
+  return body+eng;
+}
+function verseCard(v,opts={}){
+  const k=key(v),marked=st.marks[k],n=st.listens[k]||0,i=V.indexOf(v),nx=V[i+1],av=D.chapters[v.c-1].av;
+  return `<article class="card" data-k="${k}">
+  <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><span class="spk ${v.spk}">${esc(t("spk")[v.spk]||"")}</span><a class="ref" href="#v-${v.c}-${v.v}">${esc(t("chap"))} ${num(v.c)} · ${esc(t("verses"))} ${num(v.v)}</a></div>
+  ${slokaHTML(v)}
+  <div class="player"><button class="play" data-act="play" aria-label="Play recitation">${I.play}</button>
+  <button class="pill" data-act="rep" aria-label="Repeat count">${I.rep}<span>${num(st.rep)} ${esc(t("times"))}</span></button>
+  <div class="seg" style="background:var(--blue2)" role="group" aria-label="Script">${[["de","देव"],["gu","ગુજ"],["ro","Abc"]].map(([s,l])=>`<button class="pill" style="border:0;min-height:38px;background:${st.script===s?"var(--blue)":"none"};color:${st.script===s?"#fff":"inherit"}" data-act="script" data-sc="${s}" aria-pressed="${st.script===s}">${l}</button>`).join("")}</div>
+  ${av?`<div class="aset"><div class="seg" role="group" aria-label="Voice">${["f","m"].map(x=>`<button class="pill" data-act="voice" data-vo="${x}" aria-pressed="${st.voice===x}">${esc(t("v"+x))}</button>`).join("")}</div>
+  <label class="mus"><input type="checkbox" data-act="music" ${st.music?"checked":""}> ${esc(t("mus"))}</label></div>`:""}
+  <div class="listens">${esc(t("heard"))}: ${num(n)} ${esc(t("times"))}</div></div>
+  ${meaningHTML(v)}
+  <div class="row">${opts.lesson?`<button class="big ${st.done[k]?"done":""}" data-act="learn">${st.done[k]?"✓ "+esc(t("learnedOk")):esc(t("learnedBtn"))}</button>`:`<button class="pill ${st.done[k]?"":"ghost"}" data-act="learn">${st.done[k]?"✓ "+esc(t("learnedOk")):esc(t("learnedBtn"))}</button>`}
+  <button class="pill" data-act="mark" aria-pressed="${!!marked}" aria-label="Bookmark">${marked?I.starF:I.star}</button>
+  ${nx?`<a class="big nextb" href="#v-${nx.c}-${nx.v}">${esc(t("next"))} ›</a>`:""}</div>
+  <label class="ctx" style="display:block;margin-top:14px" for="nt-${k}">${esc(t("note"))}</label>
+  <textarea id="nt-${k}" data-act="note">${esc(st.notes[k]||"")}</textarea>
+  </article>`;
+}
+
+function renderToday(){
+  const v=nextLesson(),first=v.v===1;
+  const ch=D.chapters[v.c-1];const fin=doneToday()>0;
+  $("todayBody").innerHTML=`<div class="lesson-h"><h2>${esc(fin?t("more"):t("lesson"))}</h2><span class="ctx">${esc(ch.title[st.lang])}</span></div>
+  ${fin?`<p class="meaning" style="background:var(--blue2)">${esc(t("doneToday"))}</p>`:""}
+  ${first?`<div class="card" style="background:var(--blue2)"><b>${esc(t("begin"))}: ${esc(t("chap"))} ${num(ch.n)} — ${esc(ch.title[st.lang])}</b><p style="margin:.4em 0 0">${esc(ch.summary[st.lang])}</p></div>`:""}
+  ${verseCard(v,{lesson:true})}`;
+  stats();
+}
+function renderVerse(c,n){
+  const i=V.findIndex(v=>v.c===c&&v.v===n);if(i<0)return go("chapters");
+  const v=V[i],p=V[i-1],q=V[i+1];
+  $("verseBody").innerHTML=`<div class="crumb"><a href="#chapters">${esc(t("chapters"))}</a> › <a href="#ch-${v.c}">${num(v.c)}. ${esc(D.chapters[v.c-1].title[st.lang])}</a></div>${verseCard(v)}
+  <div class="nav2">${p?`<a class="pill" href="#v-${p.c}-${p.v}">‹ ${esc(t("prev"))}</a>`:"<span></span>"}${q?`<a class="pill" href="#v-${q.c}-${q.v}">${esc(t("next"))} ›</a>`:""}</div>`;
+}
+function renderChapters(){
+  $("chGrid").innerHTML=D.chapters.map(c=>{const d=V.filter(v=>v.c===c.n&&st.done[key(v)]).length;
+  return `<a class="ch" href="#ch-${c.n}"><span class="n">${num(c.n)}</span><h3>${esc(c.title[st.lang])}</h3><div class="sa">${esc(st.script==="gu"?c.gu_script:st.script==="ro"?c.iast:c.sa)}</div><div class="bar"><i style="width:${(d/c.count*100).toFixed(1)}%"></i></div><div class="meta">${num(d)} / ${num(c.count)} ${esc(t("learned"))}</div></a>`}).join("");
+}
+function line1(v){const s=st.script==="gu"?v.gu_script:st.script==="ro"?v.iast:v.sa;return s.split("\n")[0]}
+function rowHTML(v,extra=""){const k=key(v);const m=st.lang==="en"?v.en:(v[st.lang]||v.en);
+  return `<li><a href="#v-${v.c}-${v.v}"><span class="vn">${num(v.c)}.${num(v.v)}</span><span><div class="vl">${esc(line1(v))}</div><div class="vm">${esc(m)}</div>${extra}</span><span class="tick">${st.done[k]?"✓":""}${st.marks[k]?" ★":""}</span></a></li>`}
+function renderChapter(n){
+  const c=D.chapters[n-1];if(!c)return go("chapters");
+  $("chHead").innerHTML=`<div class="crumb" style="margin:0 0 8px"><a href="#chapters" style="color:#fff">${esc(t("chapters"))}</a></div><div class="sa">${esc(st.script==="gu"?c.gu_script:st.script==="ro"?c.iast:c.sa)}</div><h1>${num(n)}. ${esc(c.title[st.lang])}</h1><p>${esc(c.summary[st.lang])}</p>`;
+  $("playCh").textContent=queue.length&&queueCh===n?t("stop"):t("playCh");$("playCh").dataset.ch=n;
+  $("chList").innerHTML=V.filter(v=>v.c===n).map(v=>rowHTML(v)).join("");
+}
+const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+let qIdx=null;
+function renderSearch(){
+  const q=$("q");q.placeholder=t("q");const raw=q.value.trim();
+  if(!raw){$("qList").innerHTML="";return}
+  const m=raw.match(/^(\d{1,2})[.:\s-](\d{1,2})$/);
+  let res;
+  if(m)res=V.filter(v=>v.c==m[1]&&v.v==m[2]);
+  else{if(!qIdx)qIdx=V.map(v=>norm([v.sa,v.gu_script,v.iast,v.en,v.hi,v.gu].join(" ")));const nq=norm(raw);res=V.filter((v,i)=>qIdx[i].includes(nq))}
+  $("qList").innerHTML=res.length?res.slice(0,80).map(v=>rowHTML(v)).join(""):`<li class="empty">${esc(t("none"))}</li>`;
+}
+function renderSaved(){
+  const ks=new Set([...Object.keys(st.marks).filter(k=>st.marks[k]),...Object.keys(st.notes).filter(k=>st.notes[k])]);
+  const list=V.filter(v=>ks.has(key(v)));
+  $("savedList").innerHTML=list.length?list.map(v=>rowHTML(v,st.notes[key(v)]?`<div class="note">${esc(st.notes[key(v)])}</div>`:"")).join(""):`<li class="empty">${esc(t("noSaved"))}</li>`;
+}
+
+/* audio */
+const aud=$("aud");let cur=null,left=0,queue=[],queueCh=0;
+const src=v=>D.chapters[v.c-1].av?`audio/ch${v.c}-${st.voice}${st.music?"m":""}.mp3`:`audio/ch${v.c}.mp3`;
+function setBtns(){document.querySelectorAll('[data-act=play]').forEach(b=>{const on=cur&&b.closest("[data-k]")?.dataset.k===key(cur)&&!aud.paused;b.innerHTML=on?I.pause:I.play})}
+function speak(v){try{const u=new SpeechSynthesisUtterance(v.sa.replace(/॥.*॥/g,""));u.lang="hi-IN";u.rate=.8;u.onend=ended;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function startAt(v){try{aud.currentTime=v.a[0]}catch(e){}aud.play().then(setBtns).catch(()=>speak(v))}
+function playV(v,times){cur=v;left=times;const s=src(v);
+  if(!aud.src.endsWith(s)){aud.src=s;aud.addEventListener("loadedmetadata",()=>startAt(v),{once:true});aud.load()}else startAt(v)}
+let fin=false;
+function finish(){if(fin||!cur)return;fin=true;aud.pause();ended();fin=false}
+function ended(){const k=key(cur);st.listens[k]=(st.listens[k]||0)+1;save();
+  const el=document.querySelector(`[data-k="${k}"] .listens`);if(el)el.textContent=`${t("heard")}: ${num(st.listens[k])} ${t("times")}`;
+  if(--left>0){startAt(cur);return}
+  if(queue.length){const v=queue.shift();playV(v,1);if(!queue.length)queueCh=0;return}
+  setBtns();if(queueCh===0&&$("playCh"))$("playCh").textContent=t("playCh")}
+aud.addEventListener("timeupdate",()=>{if(cur&&!aud.paused&&aud.currentTime>=cur.a[1])finish()});
+aud.addEventListener("ended",finish);aud.addEventListener("play",setBtns);aud.addEventListener("pause",setBtns);
+aud.addEventListener("error",()=>{if(cur&&aud.getAttribute("src"))speak(cur)});
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;const card=b.closest("[data-k]");const k=card?.dataset.k;const v=k&&byKey[k];
+  const a=b.dataset.act;
+  if(a==="play"){if(cur&&key(cur)===k&&!aud.paused){aud.pause();return}queue=[];queueCh=0;playV(v,st.rep)}
+  else if(a==="rep"){st.rep={1:3,3:5,5:11,11:1}[st.rep]||3;save();b.querySelector("span").textContent=`${num(st.rep)} ${t("times")}`;if(cur&&key(cur)===k)left=st.rep}
+  else if(a==="script"){st.script=b.dataset.sc;save();route()}
+  else if(a==="voice"){st.voice=b.dataset.vo;save();restart();route()}
+  else if(a==="learn"){if(st.done[k])delete st.done[k];else st.done[k]=today();save();route()}
+  else if(a==="mark"){st.marks[k]=!st.marks[k];if(!st.marks[k])delete st.marks[k];save();b.innerHTML=st.marks[k]?I.starF:I.star;b.setAttribute("aria-pressed",!!st.marks[k])}
+});
+function restart(){if(cur&&!aud.paused){aud.pause();playV(cur,left)}}
+document.addEventListener("change",e=>{if(e.target.dataset.act==="music"){st.music=e.target.checked;save();restart()}});
+document.addEventListener("input",e=>{const b=e.target;if(b.dataset.act==="note"){const k=b.closest("[data-k]").dataset.k;const val=b.value.trim();if(val)st.notes[k]=b.value;else delete st.notes[k];save()}
+  if(b.id==="q")renderSearch()});
+$("playCh").addEventListener("click",e=>{const n=+e.currentTarget.dataset.ch;
+  if(queueCh===n){queue=[];queueCh=0;aud.pause();e.currentTarget.textContent=t("playCh");return}
+  const vs=V.filter(v=>v.c===n);queueCh=n;queue=vs.slice(1);playV(vs[0],1);e.currentTarget.textContent=t("stop")});
+$("langSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.lang=b.dataset.l;save();qIdx=null;route()});
+
+function chrome(){
+  document.documentElement.lang=st.lang;
+  document.querySelectorAll("[data-s]").forEach(el=>el.textContent=t(el.dataset.s));
+  $("tagline").textContent=t("tag");
+  document.querySelectorAll("#langSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===st.lang));
+}
+const views=["today","verse","chapters","chapter","search","saved"];
+function show(name,tab){views.forEach(x=>$("v-"+x).classList.toggle("hide",x!==name));document.querySelectorAll(".tabs a").forEach(a=>a.dataset.t===tab?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
+function go(h){location.hash=h}
+function route(){
+  chrome();if(!D)return;const h=location.hash.slice(1)||"today";let m;
+  if((m=h.match(/^v-(\d+)-(\d+)$/))){show("verse","chapters");renderVerse(+m[1],+m[2])}
+  else if((m=h.match(/^ch-(\d+)$/))){show("chapter","chapters");renderChapter(+m[1])}
+  else if(h==="chapters"){show("chapters","chapters");renderChapters()}
+  else if(h==="search"){show("search","search");renderSearch()}
+  else if(h==="saved"){show("saved","saved");renderSaved()}
+  else{show("today","today");renderToday()}
+  setBtns();
+}
+window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
+chrome();
+fetch("gita.json").then(r=>r.json()).then(d=>{D=d;V=d.verses;V.forEach(v=>byKey[key(v)]=v);route()}).catch(()=>{$("todayBody").innerHTML='<p class="empty">Could not load the verses. Please reload.</p>'});
+if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
