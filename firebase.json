@@ -8,7 +8,8 @@
       "**/node_modules/**",
       "build/**",
       "audio/**",
-      "README.md"
+      "README.md",
+      "firestore.rules"
     ],
     "headers": [
       {
@@ -30,5 +31,8 @@
         ]
       }
     ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
   }
 }

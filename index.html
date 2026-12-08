@@ -55,6 +55,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{
     <a href="#today" data-t="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span data-s="today"></span></a>
     <a href="#chapters" data-t="chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z"/></svg><span data-s="chapters"></span></a>
     <a href="#search" data-t="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span data-s="search"></span></a>
+    <a href="#prasadam" data-t="prasad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14c0 3.3 3.6 6 8 6s8-2.7 8-6z"/><path d="M12 3c-1.8 2.2-2.6 3.9-2.6 5.3a2.6 2.6 0 0 0 5.2 0C14.6 6.9 13.8 5.2 12 3z"/></svg><span data-s="pr"></span></a>
     <a href="#saved" data-t="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-s="saved"></span></a>
   </nav>
 </div></header>
@@ -160,6 +161,7 @@ footer a{color:inherit}
 <section id="v-chapters" class="hide"><div class="wrap"><h1 style="font-size:clamp(30px,5vw,44px);margin-top:22px" data-s="chapters18"></h1><div class="grid" id="chGrid"></div></div></section>
 <section id="v-chapter" class="hide"><div class="chead"><div class="wrap" id="chHead"></div></div><div class="wrap"><div class="row"><button class="big" id="playCh"></button></div><ul class="vlist" id="chList"></ul></div></section>
 <section id="v-search" class="hide"><div class="wrap"><label for="q" class="hide">Search</label><input type="search" id="q" autocomplete="off"><ul class="vlist" id="qList"></ul></div></section>
+<section id="v-prasad" class="hide"><div class="wrap" id="prBody"></div></section>
 <section id="v-saved" class="hide"><div class="wrap"><h1 style="font-size:clamp(30px,5vw,44px);margin-top:22px" data-s="saved"></h1><ul class="vlist" id="savedList"></ul></div></section>
 </main>
 <footer><div class="wrap">Sanskrit text: public domain. English: Swami Sivananda's translation, via the open <a href="https://github.com/gita/gita">gita/gita</a> dataset. Recitation audio: gita/gita (original voice); male voice: Brahma Shri Narendra Kapre, courtesy The Matheson Trust. Gujarati and Hindi simple meanings and chapter summaries are written for this app; transliteration is generated. Free and open; not affiliated with any publisher.</div></footer>
@@ -168,11 +170,11 @@ footer a{color:inherit}
 <script>
 {
 const S={
-  gu:{today:"આજે",chapters:"અધ્યાય",search:"શોધો",saved:"સાચવેલા",streak:"દિવસ",learned:"શીખ્યા",chapters18:"ગીતાના ૧૮ અધ્યાય",tag:"રોજ એક શ્લોક",lesson:"આજનો શ્લોક",meaning:"સરળ અર્થ",listen:"સાંભળો",times:"વાર",learnedBtn:"મેં શીખી લીધો",learnedOk:"શીખી લીધો",next:"આગળ",prev:"પાછળ",more:"હજી એક શ્લોક",doneToday:"શાબાશ! આજનો શ્લોક પૂરો. કાલે ફરી મળીએ.",note:"મારી નોંધ",save:"સાચવો",saved1:"સાચવ્યું",vf:"મૂળ અવાજ",vm:"પુરુષ અવાજ",mus:"સંગીત",eng:"English translation (Swami Sivananda)",soon:"ગુજરાતી અર્થ ટૂંક સમયમાં — નીચે અંગ્રેજી અનુવાદ જુઓ.",playCh:"આખો અધ્યાય સાંભળો",stop:"રોકો",verses:"શ્લોક",heard:"સાંભળ્યું",q:"શ્લોક, શબ્દ કે અર્થ લખો… (દા.ત. કર્મ, 2.47)",none:"કંઈ મળ્યું નહીં.",noSaved:"હજી કંઈ સાચવ્યું નથી. કોઈ પણ શ્લોક પર ☆ દબાવો.",chap:"અધ્યાય",begin:"નવો અધ્યાય શરૂ થાય છે",all:"બધા શ્લોક",
+  gu:{today:"આજે",chapters:"અધ્યાય",search:"શોધો",saved:"સાચવેલા",streak:"દિવસ",learned:"શીખ્યા",chapters18:"ગીતાના ૧૮ અધ્યાય",tag:"રોજ એક શ્લોક",lesson:"આજનો શ્લોક",meaning:"સરળ અર્થ",listen:"સાંભળો",times:"વાર",learnedBtn:"મેં શીખી લીધો",learnedOk:"શીખી લીધો",next:"આગળ",prev:"પાછળ",more:"હજી એક શ્લોક",doneToday:"શાબાશ! આજનો શ્લોક પૂરો. કાલે ફરી મળીએ.",note:"મારી નોંધ",save:"સાચવો",saved1:"સાચવ્યું",pr:"પ્રસાદ",vf:"મૂળ અવાજ",vm:"પુરુષ અવાજ",mus:"સંગીત",eng:"English translation (Swami Sivananda)",soon:"ગુજરાતી અર્થ ટૂંક સમયમાં — નીચે અંગ્રેજી અનુવાદ જુઓ.",playCh:"આખો અધ્યાય સાંભળો",stop:"રોકો",verses:"શ્લોક",heard:"સાંભળ્યું",q:"શ્લોક, શબ્દ કે અર્થ લખો… (દા.ત. કર્મ, 2.47)",none:"કંઈ મળ્યું નહીં.",noSaved:"હજી કંઈ સાચવ્યું નથી. કોઈ પણ શ્લોક પર ☆ દબાવો.",chap:"અધ્યાય",begin:"નવો અધ્યાય શરૂ થાય છે",all:"બધા શ્લોક",
     spk:{krishna:"શ્રીકૃષ્ણ કહે છે",arjuna:"અર્જુન કહે છે",sanjaya:"સંજય કહે છે",dhritarashtra:"ધૃતરાષ્ટ્ર કહે છે"}},
-  hi:{today:"आज",chapters:"अध्याय",search:"खोजें",saved:"सहेजे",streak:"दिन",learned:"सीखे",chapters18:"गीता के १८ अध्याय",tag:"रोज़ एक श्लोक",lesson:"आज का श्लोक",meaning:"सरल अर्थ",listen:"सुनें",times:"बार",learnedBtn:"मैंने सीख लिया",learnedOk:"सीख लिया",next:"आगे",prev:"पीछे",more:"एक और श्लोक",doneToday:"शाबाश! आज का श्लोक पूरा। कल फिर मिलेंगे।",note:"मेरी टिप्पणी",save:"सहेजें",saved1:"सहेजा",vf:"मूल आवाज़",vm:"पुरुष आवाज़",mus:"संगीत",eng:"English translation (Swami Sivananda)",soon:"हिंदी अर्थ जल्द आ रहा है — नीचे अंग्रेज़ी अनुवाद देखें।",playCh:"पूरा अध्याय सुनें",stop:"रोकें",verses:"श्लोक",heard:"सुना",q:"श्लोक, शब्द या अर्थ लिखें… (जैसे कर्म, 2.47)",none:"कुछ नहीं मिला।",noSaved:"अभी कुछ सहेजा नहीं। किसी भी श्लोक पर ☆ दबाएँ।",chap:"अध्याय",begin:"नया अध्याय शुरू होता है",all:"सभी श्लोक",
+  hi:{today:"आज",chapters:"अध्याय",search:"खोजें",saved:"सहेजे",streak:"दिन",learned:"सीखे",chapters18:"गीता के १८ अध्याय",tag:"रोज़ एक श्लोक",lesson:"आज का श्लोक",meaning:"सरल अर्थ",listen:"सुनें",times:"बार",learnedBtn:"मैंने सीख लिया",learnedOk:"सीख लिया",next:"आगे",prev:"पीछे",more:"एक और श्लोक",doneToday:"शाबाश! आज का श्लोक पूरा। कल फिर मिलेंगे।",note:"मेरी टिप्पणी",save:"सहेजें",saved1:"सहेजा",pr:"प्रसाद",vf:"मूल आवाज़",vm:"पुरुष आवाज़",mus:"संगीत",eng:"English translation (Swami Sivananda)",soon:"हिंदी अर्थ जल्द आ रहा है — नीचे अंग्रेज़ी अनुवाद देखें।",playCh:"पूरा अध्याय सुनें",stop:"रोकें",verses:"श्लोक",heard:"सुना",q:"श्लोक, शब्द या अर्थ लिखें… (जैसे कर्म, 2.47)",none:"कुछ नहीं मिला।",noSaved:"अभी कुछ सहेजा नहीं। किसी भी श्लोक पर ☆ दबाएँ।",chap:"अध्याय",begin:"नया अध्याय शुरू होता है",all:"सभी श्लोक",
     spk:{krishna:"श्रीकृष्ण कहते हैं",arjuna:"अर्जुन कहते हैं",sanjaya:"संजय कहते हैं",dhritarashtra:"धृतराष्ट्र कहते हैं"}},
-  en:{today:"Today",chapters:"Chapters",search:"Search",saved:"Saved",streak:"day streak",learned:"learned",chapters18:"The 18 chapters of the Gita",tag:"One shloka a day",lesson:"Today's shloka",meaning:"Simple meaning",listen:"Listen",times:"×",learnedBtn:"I learned it",learnedOk:"Learned",next:"Next",prev:"Previous",more:"One more shloka",doneToday:"Well done! Today's shloka is complete. See you tomorrow.",note:"My note",save:"Save",saved1:"Saved",vf:"Original voice",vm:"Male voice",mus:"Music",eng:"Translation (Swami Sivananda)",soon:"",playCh:"Listen to whole chapter",stop:"Stop",verses:"verses",heard:"heard",q:"Type a word, meaning or verse number… (e.g. karma, 2.47)",none:"Nothing found.",noSaved:"Nothing saved yet. Tap ☆ on any shloka.",chap:"Chapter",begin:"A new chapter begins",all:"All verses",
+  en:{today:"Today",chapters:"Chapters",search:"Search",saved:"Saved",streak:"day streak",learned:"learned",chapters18:"The 18 chapters of the Gita",tag:"One shloka a day",lesson:"Today's shloka",meaning:"Simple meaning",listen:"Listen",times:"×",learnedBtn:"I learned it",learnedOk:"Learned",next:"Next",prev:"Previous",more:"One more shloka",doneToday:"Well done! Today's shloka is complete. See you tomorrow.",note:"My note",save:"Save",saved1:"Saved",pr:"Prasadam",vf:"Original voice",vm:"Male voice",mus:"Music",eng:"Translation (Swami Sivananda)",soon:"",playCh:"Listen to whole chapter",stop:"Stop",verses:"verses",heard:"heard",q:"Type a word, meaning or verse number… (e.g. karma, 2.47)",none:"Nothing found.",noSaved:"Nothing saved yet. Tap ☆ on any shloka.",chap:"Chapter",begin:"A new chapter begins",all:"All verses",
     spk:{krishna:"Krishna says",arjuna:"Arjuna says",sanjaya:"Sanjaya says",dhritarashtra:"Dhritarashtra says"}}
 };
 const K="gitapath.v1";
@@ -220,6 +222,7 @@ function verseCard(v,opts={}){
   <label class="mus"><input type="checkbox" data-act="music" ${st.music?"checked":""}> ${esc(t("mus"))}</label></div>`:""}
   <div class="listens">${esc(t("heard"))}: ${num(n)} ${esc(t("times"))}</div></div>
   ${meaningHTML(v)}
+  ${window.PR?PR.cardHTML(v):""}
   <div class="row">${opts.lesson?`<button class="big ${st.done[k]?"done":""}" data-act="learn">${st.done[k]?"✓ "+esc(t("learnedOk")):esc(t("learnedBtn"))}</button>`:`<button class="pill ${st.done[k]?"":"ghost"}" data-act="learn">${st.done[k]?"✓ "+esc(t("learnedOk")):esc(t("learnedBtn"))}</button>`}
   <button class="pill" data-act="mark" aria-pressed="${!!marked}" aria-label="Bookmark">${marked?I.starF:I.star}</button>
   ${nx?`<a class="big nextb" href="#v-${nx.c}-${nx.v}">${esc(t("next"))} ›</a>`:""}</div>
@@ -286,7 +289,7 @@ function playV(v,times){cur=v;left=times;const s=src(v);
   if(!aud.src.endsWith(s)){aud.src=s;aud.addEventListener("loadedmetadata",()=>startAt(v),{once:true});aud.load()}else startAt(v)}
 let fin=false;
 function finish(){if(fin||!cur)return;fin=true;aud.pause();ended();fin=false}
-function ended(){const k=key(cur);st.listens[k]=(st.listens[k]||0)+1;save();
+function ended(){const k=key(cur);st.listens[k]=(st.listens[k]||0)+1;save();window.PR?.onListen(k);
   const el=document.querySelector(`[data-k="${k}"] .listens`);if(el)el.textContent=`${t("heard")}: ${num(st.listens[k])} ${t("times")}`;
   if(--left>0){startAt(cur);return}
   if(queue.length){const v=queue.shift();playV(v,1);if(!queue.length)queueCh=0;return}
@@ -320,7 +323,7 @@ function chrome(){
   $("tagline").textContent=t("tag");
   document.querySelectorAll("#langSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===st.lang));
 }
-const views=["today","verse","chapters","chapter","search","saved"];
+const views=["today","verse","chapters","chapter","search","saved","prasad"];
 function show(name,tab){views.forEach(x=>$("v-"+x).classList.toggle("hide",x!==name));document.querySelectorAll(".tabs a").forEach(a=>a.dataset.t===tab?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
 function go(h){location.hash=h}
 function route(){
@@ -330,14 +333,150 @@ function route(){
   else if(h==="chapters"){show("chapters","chapters");renderChapters()}
   else if(h==="search"){show("search","search");renderSearch()}
   else if(h==="saved"){show("saved","saved");renderSaved()}
+  else if(h==="prasadam"){show("prasad","prasad");window.PR?.render()}
   else{show("today","today");renderToday()}
   setBtns();
 }
+window.GP={st,save,esc,num,t,today,ymd,key,route,byKey,V:()=>V,D:()=>D};
 window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
 chrome();
-fetch("gita.json").then(r=>r.json()).then(d=>{D=d;V=d.verses;V.forEach(v=>byKey[key(v)]=v);route()}).catch(()=>{$("todayBody").innerHTML='<p class="empty">Could not load the verses. Please reload.</p>'});
+fetch("gita.json").then(r=>r.json()).then(d=>{D=d;V=d.verses;V.forEach(v=>byKey[key(v)]=v);window.PR?.init();route()}).catch(()=>{$("todayBody").innerHTML='<p class="empty">Could not load the verses. Please reload.</p>'});
 if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
 }
 </script>
+<style>
+.prz{margin-top:16px;border:1px dashed color-mix(in srgb,var(--gold) 70%,transparent);border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--gold) 8%,var(--card))}
+.prz h3{font-size:17px;color:light-dark(#8a5a00,#f3c969);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.prz .row{margin-top:10px}
+.rec-out{font-size:15px;margin-top:8px;min-height:1.2em}
+.rec-out b{font:800 20px "Baloo 2",sans-serif;color:var(--saff)}
+.rec-tx{font-size:14px;color:var(--soft);font-family:"Tiro Devanagari Sanskrit",serif}
+.pill.live{background:#c0392b;color:#fff;border-color:#c0392b;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.7}}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--gold);color:#1a1405;font:800 20px "Baloo 2",sans-serif;padding:10px 22px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:20;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(-8px)}
+.prhero{background:var(--blue);color:#fff;border-radius:22px;padding:22px;margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.prhero .big-n{font:800 clamp(44px,9vw,64px)/1 "Baloo 2",sans-serif;color:var(--gold)}
+.prhero .lv{font:700 22px "Baloo 2","Baloo Bhai 2",sans-serif}
+.prhero .sub{opacity:.9;font-size:15px}
+.lvbar{height:10px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden;margin-top:8px}.lvbar i{display:block;height:100%;background:var(--gold)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:14px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card)}.kpi b{display:block;font:800 26px "Baloo 2",sans-serif;color:var(--saff)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0 20px}
+.bdg{border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;font-size:14px;background:var(--card)}
+.bdg svg{width:40px;height:40px;display:block;margin:0 auto 4px}.bdg.off{opacity:.38;filter:grayscale(1)}
+.ptab{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:15px}.ptab td{border-bottom:1px solid var(--line);padding:8px 4px}.ptab td:last-child{text-align:right;white-space:nowrap;font-weight:700;color:var(--saff)}
+.signin input{font-size:18px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:min(100%,16em)}
+.signin .row{align-items:center}
+.prh{font-size:24px;margin:22px 0 4px}
+</style>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const G=window.GP;const {st,save,esc,num}=G;
+const S2={
+ gu:{pr:"પ્રસાદ",earn:"પ્રસાદ મેળવો",recite:"શ્લોક બોલો",stop:"બોલી રહ્યા — પૂર્ણ",listening:"સાંભળી રહ્યા છીએ… હવે શ્લોક બોલો",match:"મેળ",best:"શ્રેષ્ઠ",mine:"અર્થ મારા શબ્દોમાં (ઓછામાં ઓછા ૮ શબ્દો)",dict:"બોલીને લખો",submit:"જમા કરો",short:"થોડું વધુ લખો (૮ શબ્દો)",done:"આજે મળી ગયું",unsupported:"આ બ્રાઉઝરમાં અવાજ ઓળખ નથી. Android પર Chrome કે iPhone પર Safari વાપરો.",tryagain:"ફરી પ્રયાસ કરો — ધીમે અને સ્પષ્ટ બોલો",total:"કુલ પ્રસાદ",week:"આ અઠવાડિયે",streak:"સળંગ દિવસ",mult:"ગુણક",learnedN:"બોલેલા શ્લોક",badges:"બેજ",how:"પ્રસાદ કેવી રીતે મળે",signin:"ફોન નંબરથી લૉગિન",signinWhy:"લૉગિન કરવાથી તમારો પ્રસાદ સુરક્ષિત રહે છે અને બીજા ફોન પર પણ મળે છે.",phone:"મોબાઇલ નંબર",sendOtp:"OTP મોકલો",otp:"OTP",verify:"ચકાસો",name:"તમારું નામ",saveName:"સાચવો",signout:"લૉગઆઉટ",signedAs:"લૉગિન:",cloudOff:"લૉગિન gitashloka.web.app પર ચાલે છે. અહીં પ્રસાદ આ ફોનમાં સચવાય છે.",next:"આગલું સ્તર",
+  rows:[["શ્લોક ૩ વાર સાંભળો","+૧"],["શ્લોક જાતે બોલો (૬૦%+ મેળ)","+૫"],["૮૦%+ મેળ બોનસ","+૨"],["અર્થ પોતાના શબ્દોમાં","+૩"],["૭ દિવસ સળંગ","×૧.૫"],["૩૦ દિવસ સળંગ","×૨"],["રવિવાર સત્સંગ: ૭ શ્લોક + વાર્તા (ટૂંક સમયમાં)","+૨૫"]]},
+ hi:{pr:"प्रसाद",earn:"प्रसाद पाएँ",recite:"श्लोक बोलें",stop:"बोल लिया — पूरा",listening:"सुन रहे हैं… अब श्लोक बोलें",match:"मेल",best:"सर्वश्रेष्ठ",mine:"अर्थ अपने शब्दों में (कम से कम ८ शब्द)",dict:"बोलकर लिखें",submit:"जमा करें",short:"थोड़ा और लिखें (८ शब्द)",done:"आज मिल गया",unsupported:"इस ब्राउज़र में आवाज़ पहचान नहीं है। Android पर Chrome या iPhone पर Safari इस्तेमाल करें।",tryagain:"फिर कोशिश करें — धीरे और साफ़ बोलें",total:"कुल प्रसाद",week:"इस सप्ताह",streak:"लगातार दिन",mult:"गुणक",learnedN:"बोले गए श्लोक",badges:"बैज",how:"प्रसाद कैसे मिलता है",signin:"फ़ोन नंबर से लॉगिन",signinWhy:"लॉगिन करने से आपका प्रसाद सुरक्षित रहता है और दूसरे फ़ोन पर भी मिलता है।",phone:"मोबाइल नंबर",sendOtp:"OTP भेजें",otp:"OTP",verify:"जाँचें",name:"आपका नाम",saveName:"सहेजें",signout:"लॉगआउट",signedAs:"लॉगिन:",cloudOff:"लॉगिन gitashloka.web.app पर चलता है। यहाँ प्रसाद इस फ़ोन में सहेजा जाता है।",next:"अगला स्तर",
+  rows:[["श्लोक ३ बार सुनें","+१"],["श्लोक ख़ुद बोलें (६०%+ मेल)","+५"],["८०%+ मेल बोनस","+२"],["अर्थ अपने शब्दों में","+३"],["७ दिन लगातार","×१.५"],["३० दिन लगातार","×२"],["रविवार सत्संग: ७ श्लोक + कहानी (जल्द)","+२५"]]},
+ en:{pr:"Prasadam",earn:"Earn prasadam",recite:"Recite this shloka",stop:"Done reciting",listening:"Listening… recite the shloka now",match:"match",best:"best",mine:"The meaning in my own words (at least 8 words)",dict:"Speak to type",submit:"Submit",short:"Write a little more (8 words)",done:"Earned today",unsupported:"Speech recognition isn't available in this browser. Use Chrome on Android or Safari on iPhone.",tryagain:"Try again — recite slowly and clearly",total:"Total prasadam",week:"This week",streak:"Day streak",mult:"Multiplier",learnedN:"Shlokas recited",badges:"Badges",how:"How to earn prasadam",signin:"Sign in with your phone",signinWhy:"Signing in keeps your prasadam safe and on all your devices.",phone:"Mobile number",sendOtp:"Send OTP",otp:"OTP",verify:"Verify",name:"Your name",saveName:"Save",signout:"Sign out",signedAs:"Signed in:",cloudOff:"Sign-in works on gitashloka.web.app. Here, prasadam is saved on this device.",next:"Next level",
+  rows:[["Listen to a shloka 3 times","+1"],["Recite it yourself (60%+ match)","+5"],["Bonus for 80%+ match","+2"],["Meaning in your own words","+3"],["7-day streak","×1.5"],["30-day streak","×2"],["Sunday Satsang: 7 shlokas + story (coming)","+25"]]}};
+const tt=k=>S2[st.lang][k];
+const P=st.pr=Object.assign({total:0,days:{},weeks:{},got:{},best:{},mean:{},badges:[],name:""},st.pr||{});
+const LV=[[0,"जिज्ञासु","જિજ્ઞાસુ","Jijñāsu"],[100,"साधक","સાધક","Sādhaka"],[500,"अभ्यासी","અભ્યાસી","Abhyāsī"],[1500,"भक्त","ભક્ત","Bhakta"],[4000,"ज्ञानी","જ્ઞાની","Jñānī"],[10000,"स्थितप्रज्ञ","સ્થિતપ્રજ્ઞ","Sthitaprajña"]];
+const lvName=l=>st.lang==="hi"?l[1]:st.lang==="gu"?l[2]:l[3];
+const level=()=>{let i=0;LV.forEach((l,j)=>{if(P.total>=l[0])i=j});return i};
+const BD=[["first","पहला श्लोक","પહેલો શ્લોક","First shloka"],["s7","७ दिन","૭ દિવસ","7-day streak"],["s30","३० दिन","૩૦ દિવસ","30-day streak"],["s108","१०८ दिन","૧૦૮ દિવસ","108-day streak"],["v108","१०८ श्लोक","૧૦૮ શ્લોક","108 shlokas"],["c12","भक्ति योग कंठस्थ","ભક્તિયોગ કંઠસ્થ","Chapter 12 by heart"],["v701","संपूर्ण गीता","સંપૂર્ણ ગીતા","Whole Gita"]];
+const bName=b=>st.lang==="hi"?b[1]:st.lang==="gu"?b[2]:b[3];
+const today=G.today;
+function weekKey(){const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return G.ymd(d)}
+function streakDays(){let d=new Date(),n=0;if(!P.days[G.ymd(d)])d.setDate(d.getDate()-1);while(P.days[G.ymd(d)]){n++;d.setDate(d.getDate()-1)}return n}
+const mult=()=>{const s=streakDays();return s>=30?2:s>=7?1.5:1};
+const recited=(min=60)=>Object.keys(P.best).filter(k=>P.best[k]>=min);
+function chapterDone(c,min){return G.V().filter(v=>v.c===c).every(v=>(P.best[G.key(v)]||0)>=min)}
+function checkBadges(){const s=streakDays(),r=recited().length,add=[];
+  const has=id=>P.badges.includes(id),give=id=>{if(!has(id)){P.badges.push(id);add.push(id)}};
+  if(r>=1)give("first");if(s>=7)give("s7");if(s>=30)give("s30");if(s>=108)give("s108");if(r>=108)give("v108");if(r>=701)give("v701");
+  for(let c=1;c<=18;c++)if(chapterDone(c,60))give("ch"+c);
+  if(chapterDone(12,80))give("c12");
+  return add}
+let tmr;function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("on");clearTimeout(tmr);tmr=setTimeout(()=>el.classList.remove("on"),1800)}
+function summary(){return{name:P.name||"",total:P.total,week:{k:weekKey(),pts:P.weeks[weekKey()]||0},streak:streakDays(),level:level(),badges:P.badges.slice(),recited:recited().length}}
+function award(type,k,base){const id=today()+"|"+type+"|"+k;if(P.got[id])return 0;
+  const pts=Math.round(base*mult());P.got[id]=pts;P.total+=pts;P.days[today()]=(P.days[today()]||0)+pts;const w=weekKey();P.weeks[w]=(P.weeks[w]||0)+pts;
+  const nb=checkBadges();save();toast("+"+num(pts)+" "+tt("pr")+(nb.length?" · 🏅":""));window.CLOUD?.push(summary());return pts}
+function prune(){const cut=new Date();cut.setDate(cut.getDate()-8);const c=G.ymd(cut);for(const id in P.got)if(id.slice(0,10)<c)delete P.got[id]}
+/* recitation check: speech recognition (Hindi model writes Devanagari) compared with the shloka text */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const FOLD={"श":"स","ष":"स","ब":"व","भ":"व","ण":"न","ङ":"न","ञ":"न","ख":"क","घ":"ग","छ":"च","झ":"ज","ठ":"ट","ढ":"ड","थ":"त","ध":"द","फ":"प","ळ":"ल","ऋ":"र"};
+function skel(s){let o="";for(const ch of String(s).normalize("NFD")){const c=ch.codePointAt(0);
+  if((c>=0x915&&c<=0x939))o+=FOLD[ch]||ch;else if(c>=0x905&&c<=0x914)o+=FOLD[ch]||"अ";else if(c===0x0943)o+="र"}return o}
+function lcs(a,b){const m=b.length;let prev=new Array(m+1).fill(0);for(let i=1;i<=a.length;i++){const cur=[0];for(let j=1;j<=m;j++)cur[j]=a[i-1]===b[j-1]?prev[j-1]+1:Math.max(prev[j],cur[j-1]);prev=cur}return prev[m]}
+function matchScore(heard,v){const a=skel(heard),b=skel((v.head||"")+" "+v.sa.replace(/॥.*॥/g,""));if(!a.length||!b.length)return 0;
+  const l=lcs(a,b),recall=l/b.length,prec=l/a.length;  // recall: how much of the shloka was said; precision: how much of what was said belongs to it
+  return Math.min(100,Math.round(100*1.1*recall*Math.sqrt(prec)))}
+let rec=null,recK=null,heard="";
+function startRec(k,btn){if(!SR){out(k,esc(tt("unsupported")));return}
+  if(rec){rec.stop();return}
+  heard="";recK=k;rec=new SR();rec.lang="hi-IN";rec.continuous=true;rec.interimResults=true;
+  rec.onresult=e=>{let s="";for(const r of e.results)s+=r[0].transcript+" ";heard=s;out(k,`<span class="rec-tx">${esc(s)}</span>`)};
+  rec.onerror=e=>{out(k,esc(tt("tryagain"))+" ("+esc(e.error)+")")};
+  rec.onend=()=>{const v=G.byKey[recK];rec=null;btn.classList.remove("live");btn.textContent=tt("recite");finishRec(v,recK)};
+  try{rec.start();btn.classList.add("live");btn.textContent=tt("stop");out(k,esc(tt("listening")))}catch(e){rec=null;out(k,esc(tt("tryagain")))}}
+function finishRec(v,k){if(!heard.trim())return;const sc=matchScore(heard,v);P.best[k]=Math.max(P.best[k]||0,sc);save();
+  let pts=0;if(sc>=60)pts+=award("rec",k,5);if(sc>=80)pts+=award("recb",k,2);
+  out(k,`<b>${num(sc)}%</b> ${esc(tt("match"))} ${pts?"· +"+num(pts)+" "+esc(tt("pr")):sc<60?"· "+esc(tt("tryagain")):"· "+esc(tt("done"))}<div class="rec-tx">${esc(heard)}</div>`)}
+function out(k,html){const el=document.querySelector(`[data-k="${k}"] .rec-out`);if(el)el.innerHTML=html}
+let dict=null;
+function dictate(k,btn){if(!SR){out(k,esc(tt("unsupported")));return}if(dict){dict.stop();return}
+  const ta=document.getElementById("mn-"+k);dict=new SR();dict.lang=st.lang==="gu"?"gu-IN":st.lang==="hi"?"hi-IN":"en-IN";dict.interimResults=false;dict.continuous=true;
+  dict.onresult=e=>{const r=e.results[e.results.length-1];if(r.isFinal)ta.value=(ta.value+" "+r[0].transcript).trim()};
+  dict.onend=()=>{dict=null;btn.classList.remove("live")};try{dict.start();btn.classList.add("live")}catch(e){dict=null}}
+function submitMeaning(k){const ta=document.getElementById("mn-"+k);const txt=ta.value.trim();
+  if(txt.split(/\s+/).filter(Boolean).length<8){toast(tt("short"));return}
+  P.mean[k]=txt;save();const pts=award("mean",k,3);if(!pts)toast(tt("done"));window.CLOUD?.saveMeaning?.(k,txt)}
+window.PR={
+ init(){prune();checkBadges();save()},
+ onListen(k){if((G.st.listens[k]||0)%3===0)award("listen",k,1)},
+ cardHTML(v){const k=G.key(v),b=P.best[k];
+  return `<div class="prz"><h3><span>${esc(tt("earn"))}</span>${b?`<span style="font-size:14px">${esc(tt("best"))}: ${num(b)}%</span>`:""}</h3>
+  <div class="row" style="margin-top:6px"><button class="pill" data-act="recite">${esc(tt("recite"))}</button></div>
+  <div class="rec-out" aria-live="polite"></div>
+  <label class="ctx" for="mn-${k}" style="display:block;margin-top:10px">${esc(tt("mine"))}</label>
+  <textarea id="mn-${k}" style="min-height:70px">${esc(P.mean[k]||"")}</textarea>
+  <div class="row"><button class="pill" data-act="dictate">${esc(tt("dict"))}</button><button class="pill" data-act="meanSubmit" style="background:var(--saff);color:#fff;border-color:var(--saff)">${esc(tt("submit"))}</button></div></div>`},
+ render(){const el=document.getElementById("prBody");const li=level(),L=LV[li],N=LV[li+1];
+  const pct=N?Math.min(100,(P.total-L[0])/(N[0]-L[0])*100):100;const C=window.CLOUD,u=C?.user?.();
+  const signin=!C?`<p class="ctx">${esc(tt("cloudOff"))}</p>`:u?`<p class="ctx">${esc(tt("signedAs"))} ${esc(u.phoneNumber||"")}</p>
+    <div class="row"><input id="prName" placeholder="${esc(tt("name"))}" value="${esc(P.name)}" maxlength="40"><button class="pill" data-act="prName">${esc(tt("saveName"))}</button><button class="pill ghost" data-act="prOut">${esc(tt("signout"))}</button></div>`
+    :`<p class="ctx">${esc(tt("signinWhy"))}</p><div class="row"><span>+91</span><input id="prPhone" inputmode="numeric" maxlength="10" placeholder="${esc(tt("phone"))}"><button class="pill" data-act="prOtp" id="prOtpBtn">${esc(tt("sendOtp"))}</button></div>
+    <div class="row"><input id="prCode" inputmode="numeric" maxlength="6" placeholder="${esc(tt("otp"))}"><button class="pill" data-act="prVerify">${esc(tt("verify"))}</button></div><div id="prMsg" class="ctx"></div><div id="recap"></div>`;
+  const bd=[...BD.map(b=>[b[0],bName(b)]),...Array.from({length:18},(_,i)=>["ch"+(i+1),(st.lang==="en"?"Chapter ":st.lang==="hi"?"अध्याय ":"અધ્યાય ")+num(i+1)])];
+  el.innerHTML=`<div class="prhero"><svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 38c0 9 11.6 16 26 16s26-7 26-16z" fill="#e5b53a"/><path d="M6 38h52" stroke="#9c6b10" stroke-width="3"/><path d="M32 8c-6 7-8.6 12.4-8.6 17a8.6 8.6 0 0 0 17.2 0C40.6 20.4 38 15 32 8z" fill="#f0831e"/><path d="M32 18c-2.6 3.4-3.6 5.6-3.6 7.6a3.6 3.6 0 0 0 7.2 0c0-2-1-4.2-3.6-7.6z" fill="#fff3c4"/></svg>
+   <div><div class="sub">${esc(tt("total"))}</div><div class="big-n">${num(P.total)}</div><div class="lv">${esc(lvName(L))}${P.name?" · "+esc(P.name):""}</div>
+   <div class="lvbar"><i style="width:${pct.toFixed(1)}%"></i></div><div class="sub">${N?esc(tt("next"))+": "+esc(lvName(N))+" ("+num(N[0])+")":""}</div></div></div>
+  <div class="kpis"><div class="kpi"><b>${num(P.weeks[weekKey()]||0)}</b>${esc(tt("week"))}</div><div class="kpi"><b>${num(streakDays())}</b>${esc(tt("streak"))}</div><div class="kpi"><b>×${num(mult())}</b>${esc(tt("mult"))}</div><div class="kpi"><b>${num(recited().length)}</b>${esc(tt("learnedN"))}</div></div>
+  <h2 class="prh">${esc(tt("signin"))}</h2><div class="signin">${signin}</div>
+  <h2 class="prh">${esc(tt("badges"))}</h2><div class="badges">${bd.map(([id,n])=>`<div class="bdg ${P.badges.includes(id)?"":"off"}"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#e5b53a"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fff" stroke-width="2"/><path d="M20 11l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#fff"/></svg>${esc(n)}</div>`).join("")}</div>
+  <h2 class="prh">${esc(tt("how"))}</h2><table class="ptab">${tt("rows").map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>`},
+ merge(remote){if(remote&&remote.total>P.total){const d=remote.total-P.total;P.total=remote.total}if(remote?.name&&!P.name)P.name=remote.name;
+  (remote?.badges||[]).forEach(b=>{if(!P.badges.includes(b))P.badges.push(b)});save();window.CLOUD?.push(summary());if(location.hash==="#prasadam")this.render()},
+ summary,
+ score:matchScore
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;const k=b.closest("[data-k]")?.dataset.k;const C=window.CLOUD;
+  if(a==="recite")startRec(k,b);
+  else if(a==="dictate")dictate(k,b);
+  else if(a==="meanSubmit")submitMeaning(k);
+  else if(a==="prOtp"){const n=(document.getElementById("prPhone").value||"").replace(/\D/g,"");if(n.length!==10){document.getElementById("prMsg").textContent=tt("phone")+"?";return}
+    b.disabled=true;C.sendOtp("+91"+n,"recap").then(()=>{document.getElementById("prMsg").textContent="OTP ✓"}).catch(er=>{b.disabled=false;document.getElementById("prMsg").textContent=er.message||String(er)})}
+  else if(a==="prVerify"){C.verifyOtp(document.getElementById("prCode").value.trim()).then(()=>window.PR.render()).catch(er=>{document.getElementById("prMsg").textContent=er.message||String(er)})}
+  else if(a==="prName"){P.name=document.getElementById("prName").value.trim().slice(0,40);save();C?.push(summary());window.PR.render();toast("✓")}
+  else if(a==="prOut"){C?.logout().then(()=>window.PR.render())}
+});
+}
+</script>
+<script type="module" src="cloud.js"></script>
+
 </body>
 </html>
