@@ -1,8 +1,8 @@
 // Gita Path cloud: phone-OTP sign-in and prasadam sync (Firebase Auth + Firestore).
 // Works only on Firebase Hosting (gitashloka.web.app), which serves the project config at /__/firebase/init.json.
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 let cfg = null;
 try { const r = await fetch("/__/firebase/init.json"); if (r.ok) cfg = await r.json(); } catch (e) {}
@@ -34,6 +34,23 @@ if (cfg && cfg.apiKey) {
       await confirmation.confirm(code);
     },
     logout: () => signOut(auth),
+    // Life question: Gemini through Firebase AI Logic (enable "AI Logic" with the Gemini Developer API in the console).
+    async ask(question, langName) {
+      const { getAI, getGenerativeModel, GoogleAIBackend } = await import("https://www.gstatic.com/firebasejs/12.0.0/firebase-ai.js");
+      const ai = getAI(app, { backend: new GoogleAIBackend() });
+      const model = getGenerativeModel(ai, {
+        model: "gemini-2.5-flash",
+        systemInstruction: `You are a gentle guide in a family Bhagavad Gita app used by adults and children. Answer the user's life question using only the teachings of the Bhagavad Gita.
+Reply in ${langName}. Write 80-150 words: warm, practical, simple, never preachy or fearful. Relate the teaching to the person's situation.
+Choose 1 to 3 of the most relevant Bhagavad Gita verses, written as "chapter.verse" (e.g. "2.47"). Never invent verses.
+If the question involves self-harm, suicide, abuse or danger, answer with care, urge them to talk to a trusted adult or family member now, and mention Tele-MANAS 14416 (India, free, 24x7). Do not give medical, legal or financial instructions; suggest a qualified person instead.
+If the question is not about life, values or the Gita, gently say you can only help with life questions in the light of the Gita.
+Return only JSON: {"answer": "...", "verses": ["2.47"]}`,
+        generationConfig: { responseMimeType: "application/json", temperature: 0.6, maxOutputTokens: 900 },
+      });
+      const r = await model.generateContent(question);
+      return JSON.parse(r.response.text());
+    },
     saveMeaning(k, text) {
       if (!user) return;
       setDoc(doc(db, "users", user.uid, "meanings", k.replace(".", "_")), { k, text, at: serverTimestamp() }).catch(() => {});

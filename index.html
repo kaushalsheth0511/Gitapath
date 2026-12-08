@@ -115,7 +115,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{
 .aset{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;width:100%}
 .aset .seg{background:var(--blue2)}.aset .seg .pill{border:0;min-height:38px;background:none;color:inherit}.aset .seg .pill[aria-pressed=true]{background:var(--blue);color:#fff}
 .mus{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}.mus input{width:22px;height:22px;accent-color:var(--saff)}
-.big.nextb{margin-left:auto;text-decoration:none;background:var(--saff);color:#fff;display:inline-flex;align-items:center}
+.big.nextb{min-height:44px;padding:8px 20px;text-decoration:none;background:var(--saff);color:#fff;display:inline-flex;align-items:center}
 .listens{font-size:14px;color:var(--soft);width:100%;text-align:center}
 .meaning{background:var(--saff2);border-radius:16px;padding:14px 18px;font-size:19px;line-height:1.6;margin-top:10px}
 .meaning h3{font-size:16px;color:var(--saff);margin-bottom:4px}
@@ -152,6 +152,12 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 .vl{font-family:"Tiro Devanagari Sanskrit","Noto Serif Gujarati",serif;font-size:17px}
 .vm{font-size:15px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tick{color:#1f8a5b;font-weight:800}
+.ask{border:1px solid var(--line);background:var(--saff2);border-radius:20px;padding:4px 18px 16px;margin-top:20px}
+.ask textarea{background:var(--card)}
+.ansr{background:var(--card);border-radius:14px;padding:14px 16px;margin-top:12px;font-size:17px;white-space:pre-wrap}
+.ansv{border-left:4px solid var(--saff);padding:8px 12px;margin-top:10px;background:var(--card);border-radius:10px}
+.ansv a{font-weight:700;color:light-dark(#123a78,#a9c4ff)}
+.ansv .vl{margin:4px 0}
 .tv{border-left:4px solid var(--gold);background:var(--blue2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:16px;color:var(--ink)}
 .tv b{display:block;font:700 14px "Baloo 2","Baloo Bhai 2",sans-serif;color:light-dark(#8a5a00,#f3c969)}
 .tv a{color:inherit;font-weight:700}
@@ -164,7 +170,11 @@ footer a{color:inherit}
 </style>
 <section id="v-chapters" class="hide"><div class="wrap"><h1 style="font-size:clamp(30px,5vw,44px);margin-top:22px" data-s="chapters18"></h1><a class="pill tvlink" href="#trivia" data-s="triv"></a><div class="grid" id="chGrid"></div></div></section>
 <section id="v-chapter" class="hide"><div class="chead"><div class="wrap" id="chHead"></div></div><div class="wrap"><div class="row"><button class="big" id="playCh"></button></div><ul class="vlist" id="chList"></ul></div></section>
-<section id="v-search" class="hide"><div class="wrap"><label for="q" class="hide">Search</label><input type="search" id="q" autocomplete="off"><ul class="vlist" id="qList"></ul></div></section>
+<section id="v-search" class="hide"><div class="wrap">
+<div class="ask"><h2 class="prh" data-s="askh"></h2><p class="ctx" data-s="asksub"></p>
+<label for="askq" class="hide">Question</label><textarea id="askq" maxlength="600"></textarea>
+<div class="row"><button class="big" id="askBtn" data-s="askbtn"></button><button class="pill" id="askMic" data-s="dictS"></button></div><div id="askOut"></div></div>
+<h2 class="prh" data-s="search"></h2><label for="q" class="hide">Search</label><input type="search" id="q" autocomplete="off"><ul class="vlist" id="qList"></ul></div></section>
 <section id="v-trivia" class="hide"><div class="wrap"><h1 style="font-size:clamp(30px,5vw,44px);margin-top:22px" data-s="triv"></h1><div id="tvList" style="margin-bottom:30px"></div></div></section>
 <section id="v-prasad" class="hide"><div class="wrap" id="prBody"></div></section>
 <section id="v-saved" class="hide"><div class="wrap"><h1 style="font-size:clamp(30px,5vw,44px);margin-top:22px" data-s="saved"></h1><ul class="vlist" id="savedList"></ul></div></section>
@@ -175,11 +185,11 @@ footer a{color:inherit}
 <script>
 {
 const S={
-  gu:{today:"આજે",chapters:"અધ્યાય",search:"શોધો",saved:"સાચવેલા",streak:"દિવસ",learned:"શીખ્યા",chapters18:"ગીતાના ૧૮ અધ્યાય",tag:"રોજ એક શ્લોક",lesson:"આજનો શ્લોક",meaning:"સરળ અર્થ",listen:"સાંભળો",times:"વાર",learnedBtn:"મેં શીખી લીધો",learnedOk:"શીખી લીધો",next:"આગળ",prev:"પાછળ",more:"હજી એક શ્લોક",doneToday:"શાબાશ! આજનો શ્લોક પૂરો. કાલે ફરી મળીએ.",note:"મારી નોંધ",save:"સાચવો",saved1:"સાચવ્યું",pr:"પ્રસાદ",triv:"જાણવા જેવું અને કથાઓ",tyuse:"ક્યારે બોલાય છે",tystory:"કથા",tyfact:"જાણવા જેવું",vf:"મૂળ અવાજ",vm:"પુરુષ અવાજ",mus:"સંગીત",eng:"English translation (Swami Sivananda)",soon:"ગુજરાતી અર્થ ટૂંક સમયમાં — નીચે અંગ્રેજી અનુવાદ જુઓ.",playCh:"આખો અધ્યાય સાંભળો",stop:"રોકો",verses:"શ્લોક",heard:"સાંભળ્યું",q:"શ્લોક, શબ્દ કે અર્થ લખો… (દા.ત. કર્મ, 2.47)",none:"કંઈ મળ્યું નહીં.",noSaved:"હજી કંઈ સાચવ્યું નથી. કોઈ પણ શ્લોક પર ☆ દબાવો.",chap:"અધ્યાય",begin:"નવો અધ્યાય શરૂ થાય છે",all:"બધા શ્લોક",
+  gu:{today:"આજે",chapters:"અધ્યાય",search:"શોધો",saved:"સાચવેલા",streak:"દિવસ",learned:"શીખ્યા",chapters18:"ગીતાના ૧૮ અધ્યાય",tag:"રોજ એક શ્લોક",lesson:"આજનો શ્લોક",meaning:"સરળ અર્થ",listen:"સાંભળો",times:"વાર",learnedBtn:"મેં શીખી લીધો",learnedOk:"શીખી લીધો",next:"આગળ",prev:"પાછળ",more:"હજી એક શ્લોક",doneToday:"શાબાશ! આજનો શ્લોક પૂરો. કાલે ફરી મળીએ.",note:"મારી નોંધ",save:"સાચવો",saved1:"સાચવ્યું",pr:"પ્રસાદ",askh:"જીવનનો પ્રશ્ન પૂછો",asksub:"તમારી મૂંઝવણ લખો — ગીતાના ઉપદેશ અને યોગ્ય શ્લોકથી જવાબ મળશે.",askbtn:"ગીતાને પૂછો",dictS:"બોલીને લખો",askwait:"ગીતામાંથી જવાબ શોધીએ છીએ…",askerr:"અત્યારે જવાબ મળી શક્યો નહીં. નીચે સંબંધિત શ્લોકો જુઓ.",asklimit:"આજના ૧૦ પ્રશ્નો પૂરા થયા. કાલે ફરી પૂછો.",asknote:"આ જવાબ AIએ ગીતાના આધારે લખ્યો છે; ગંભીર બાબતમાં વડીલ કે નિષ્ણાતની સલાહ લો.",askrel:"સંબંધિત શ્લોકો",asksign:"જવાબ માટે પ્રસાદ ટૅબમાં લૉગિન કરો. ત્યાં સુધી સંબંધિત શ્લોકો:",triv:"જાણવા જેવું અને કથાઓ",tyuse:"ક્યારે બોલાય છે",tystory:"કથા",tyfact:"જાણવા જેવું",vf:"મૂળ અવાજ",vm:"પુરુષ અવાજ",mus:"સંગીત",eng:"English translation (Swami Sivananda)",soon:"ગુજરાતી અર્થ ટૂંક સમયમાં — નીચે અંગ્રેજી અનુવાદ જુઓ.",playCh:"આખો અધ્યાય સાંભળો",stop:"રોકો",verses:"શ્લોક",heard:"સાંભળ્યું",q:"શ્લોક, શબ્દ કે અર્થ લખો… (દા.ત. કર્મ, 2.47)",none:"કંઈ મળ્યું નહીં.",noSaved:"હજી કંઈ સાચવ્યું નથી. કોઈ પણ શ્લોક પર ☆ દબાવો.",chap:"અધ્યાય",begin:"નવો અધ્યાય શરૂ થાય છે",all:"બધા શ્લોક",
     spk:{krishna:"શ્રીકૃષ્ણ કહે છે",arjuna:"અર્જુન કહે છે",sanjaya:"સંજય કહે છે",dhritarashtra:"ધૃતરાષ્ટ્ર કહે છે"}},
-  hi:{today:"आज",chapters:"अध्याय",search:"खोजें",saved:"सहेजे",streak:"दिन",learned:"सीखे",chapters18:"गीता के १८ अध्याय",tag:"रोज़ एक श्लोक",lesson:"आज का श्लोक",meaning:"सरल अर्थ",listen:"सुनें",times:"बार",learnedBtn:"मैंने सीख लिया",learnedOk:"सीख लिया",next:"आगे",prev:"पीछे",more:"एक और श्लोक",doneToday:"शाबाश! आज का श्लोक पूरा। कल फिर मिलेंगे।",note:"मेरी टिप्पणी",save:"सहेजें",saved1:"सहेजा",pr:"प्रसाद",triv:"जानने योग्य और कथाएँ",tyuse:"कब बोला जाता है",tystory:"कथा",tyfact:"जानने योग्य",vf:"मूल आवाज़",vm:"पुरुष आवाज़",mus:"संगीत",eng:"English translation (Swami Sivananda)",soon:"हिंदी अर्थ जल्द आ रहा है — नीचे अंग्रेज़ी अनुवाद देखें।",playCh:"पूरा अध्याय सुनें",stop:"रोकें",verses:"श्लोक",heard:"सुना",q:"श्लोक, शब्द या अर्थ लिखें… (जैसे कर्म, 2.47)",none:"कुछ नहीं मिला।",noSaved:"अभी कुछ सहेजा नहीं। किसी भी श्लोक पर ☆ दबाएँ।",chap:"अध्याय",begin:"नया अध्याय शुरू होता है",all:"सभी श्लोक",
+  hi:{today:"आज",chapters:"अध्याय",search:"खोजें",saved:"सहेजे",streak:"दिन",learned:"सीखे",chapters18:"गीता के १८ अध्याय",tag:"रोज़ एक श्लोक",lesson:"आज का श्लोक",meaning:"सरल अर्थ",listen:"सुनें",times:"बार",learnedBtn:"मैंने सीख लिया",learnedOk:"सीख लिया",next:"आगे",prev:"पीछे",more:"एक और श्लोक",doneToday:"शाबाश! आज का श्लोक पूरा। कल फिर मिलेंगे।",note:"मेरी टिप्पणी",save:"सहेजें",saved1:"सहेजा",pr:"प्रसाद",askh:"जीवन का प्रश्न पूछें",asksub:"अपनी उलझन लिखें — गीता के उपदेश और सही श्लोक से उत्तर मिलेगा।",askbtn:"गीता से पूछें",dictS:"बोलकर लिखें",askwait:"गीता में उत्तर खोज रहे हैं…",askerr:"अभी उत्तर नहीं मिल सका। नीचे संबंधित श्लोक देखें।",asklimit:"आज के १० प्रश्न पूरे हुए। कल फिर पूछें।",asknote:"यह उत्तर AI ने गीता के आधार पर लिखा है; गंभीर बात में बड़ों या विशेषज्ञ की सलाह लें।",askrel:"संबंधित श्लोक",asksign:"उत्तर के लिए प्रसाद टैब में लॉगिन करें। तब तक संबंधित श्लोक:",triv:"जानने योग्य और कथाएँ",tyuse:"कब बोला जाता है",tystory:"कथा",tyfact:"जानने योग्य",vf:"मूल आवाज़",vm:"पुरुष आवाज़",mus:"संगीत",eng:"English translation (Swami Sivananda)",soon:"हिंदी अर्थ जल्द आ रहा है — नीचे अंग्रेज़ी अनुवाद देखें।",playCh:"पूरा अध्याय सुनें",stop:"रोकें",verses:"श्लोक",heard:"सुना",q:"श्लोक, शब्द या अर्थ लिखें… (जैसे कर्म, 2.47)",none:"कुछ नहीं मिला।",noSaved:"अभी कुछ सहेजा नहीं। किसी भी श्लोक पर ☆ दबाएँ।",chap:"अध्याय",begin:"नया अध्याय शुरू होता है",all:"सभी श्लोक",
     spk:{krishna:"श्रीकृष्ण कहते हैं",arjuna:"अर्जुन कहते हैं",sanjaya:"संजय कहते हैं",dhritarashtra:"धृतराष्ट्र कहते हैं"}},
-  en:{today:"Today",chapters:"Chapters",search:"Search",saved:"Saved",streak:"day streak",learned:"learned",chapters18:"The 18 chapters of the Gita",tag:"One shloka a day",lesson:"Today's shloka",meaning:"Simple meaning",listen:"Listen",times:"×",learnedBtn:"I learned it",learnedOk:"Learned",next:"Next",prev:"Previous",more:"One more shloka",doneToday:"Well done! Today's shloka is complete. See you tomorrow.",note:"My note",save:"Save",saved1:"Saved",pr:"Prasadam",triv:"Trivia & stories",tyuse:"When it is recited",tystory:"Story",tyfact:"Did you know?",vf:"Original voice",vm:"Male voice",mus:"Music",eng:"Translation (Swami Sivananda)",soon:"",playCh:"Listen to whole chapter",stop:"Stop",verses:"verses",heard:"heard",q:"Type a word, meaning or verse number… (e.g. karma, 2.47)",none:"Nothing found.",noSaved:"Nothing saved yet. Tap ☆ on any shloka.",chap:"Chapter",begin:"A new chapter begins",all:"All verses",
+  en:{today:"Today",chapters:"Chapters",search:"Search",saved:"Saved",streak:"day streak",learned:"learned",chapters18:"The 18 chapters of the Gita",tag:"One shloka a day",lesson:"Today's shloka",meaning:"Simple meaning",listen:"Listen",times:"×",learnedBtn:"I learned it",learnedOk:"Learned",next:"Next",prev:"Previous",more:"One more shloka",doneToday:"Well done! Today's shloka is complete. See you tomorrow.",note:"My note",save:"Save",saved1:"Saved",pr:"Prasadam",askh:"Ask a life question",asksub:"Write what is troubling you — get an answer from the Gita's teaching with the right shloka.",askbtn:"Ask the Gita",dictS:"Speak to type",askwait:"Finding your answer in the Gita…",askerr:"Couldn't get an answer right now. See related shlokas below.",asklimit:"You've asked 10 questions today. Ask again tomorrow.",asknote:"This answer was written by AI from the Gita's teachings; for serious matters, talk to an elder or an expert.",askrel:"Related shlokas",asksign:"Sign in on the Prasadam tab for an answer. Meanwhile, related shlokas:",triv:"Trivia & stories",tyuse:"When it is recited",tystory:"Story",tyfact:"Did you know?",vf:"Original voice",vm:"Male voice",mus:"Music",eng:"Translation (Swami Sivananda)",soon:"",playCh:"Listen to whole chapter",stop:"Stop",verses:"verses",heard:"heard",q:"Type a word, meaning or verse number… (e.g. karma, 2.47)",none:"Nothing found.",noSaved:"Nothing saved yet. Tap ☆ on any shloka.",chap:"Chapter",begin:"A new chapter begins",all:"All verses",
     spk:{krishna:"Krishna says",arjuna:"Arjuna says",sanjaya:"Sanjaya says",dhritarashtra:"Dhritarashtra says"}}
 };
 const K="gitapath.v1";
@@ -224,14 +234,13 @@ function verseCard(v,opts={}){
   <button class="pill" data-act="rep" aria-label="Repeat count">${I.rep}<span>${num(st.rep)} ${esc(t("times"))}</span></button>
   <div class="seg" style="background:var(--blue2)" role="group" aria-label="Script">${[["de","देव"],["gu","ગુજ"],["ro","Abc"]].map(([s,l])=>`<button class="pill" style="border:0;min-height:38px;background:${st.script===s?"var(--blue)":"none"};color:${st.script===s?"#fff":"inherit"}" data-act="script" data-sc="${s}" aria-pressed="${st.script===s}">${l}</button>`).join("")}</div>
   ${av?`<div class="aset"><div class="seg" role="group" aria-label="Voice">${["f","m"].map(x=>`<button class="pill" data-act="voice" data-vo="${x}" aria-pressed="${st.voice===x}">${esc(t("v"+x))}</button>`).join("")}</div>
-  <label class="mus"><input type="checkbox" data-act="music" ${st.music?"checked":""}> ${esc(t("mus"))}</label></div>`:""}
+  <label class="mus"><input type="checkbox" data-act="music" ${st.music?"checked":""}> ${esc(t("mus"))}</label>${nx?`<a class="big nextb" href="#v-${nx.c}-${nx.v}">${esc(t("next"))} ›</a>`:""}</div>`:(nx?`<a class="big nextb" href="#v-${nx.c}-${nx.v}">${esc(t("next"))} ›</a>`:"")}
   <div class="listens">${esc(t("heard"))}: ${num(n)} ${esc(t("times"))}</div></div>
   ${meaningHTML(v)}
   ${tvHTML(key(v))}
   ${window.PR?PR.cardHTML(v):""}
   <div class="row">${opts.lesson?`<button class="big ${st.done[k]?"done":""}" data-act="learn">${st.done[k]?"✓ "+esc(t("learnedOk")):esc(t("learnedBtn"))}</button>`:`<button class="pill ${st.done[k]?"":"ghost"}" data-act="learn">${st.done[k]?"✓ "+esc(t("learnedOk")):esc(t("learnedBtn"))}</button>`}
-  <button class="pill" data-act="mark" aria-pressed="${!!marked}" aria-label="Bookmark">${marked?I.starF:I.star}</button>
-  ${nx?`<a class="big nextb" href="#v-${nx.c}-${nx.v}">${esc(t("next"))} ›</a>`:""}</div>
+  <button class="pill" data-act="mark" aria-pressed="${!!marked}" aria-label="Bookmark">${marked?I.starF:I.star}</button></div>
   <label class="ctx" style="display:block;margin-top:14px" for="nt-${k}">${esc(t("note"))}</label>
   <textarea id="nt-${k}" data-act="note">${esc(st.notes[k]||"")}</textarea>
   </article>`;
@@ -294,7 +303,10 @@ const src=v=>D.chapters[v.c-1].av?`${AB}ch${v.c}-${st.voice}${st.music?"m":""}.m
 function setBtns(){document.querySelectorAll('[data-act=play]').forEach(b=>{const on=cur&&b.closest("[data-k]")?.dataset.k===key(cur)&&!aud.paused;b.innerHTML=on?I.pause:I.play})}
 function speak(v){try{const u=new SpeechSynthesisUtterance(v.sa.replace(/॥.*॥/g,""));u.lang="hi-IN";u.rate=.8;u.onend=ended;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const span=v=>st.voice==="m"&&v.am?v.am:v.a;
-function startAt(v){try{aud.currentTime=span(v)[0]}catch(e){}aud.play().then(setBtns).catch(()=>speak(v))}
+let t0=0;
+function startAt(v){t0=Date.now();try{speechSynthesis.cancel()}catch(e){}
+  try{aud.currentTime=span(v)[0]}catch(e){}
+  aud.play().then(()=>{if(Math.abs(aud.currentTime-span(v)[0])>1)try{aud.currentTime=span(v)[0]}catch(e){};setBtns()}).catch(()=>speak(v))}
 function playV(v,times){cur=v;left=times;const s=src(v);
   if(!aud.src.endsWith(s)){aud.src=s;aud.addEventListener("loadedmetadata",()=>startAt(v),{once:true});aud.load()}else startAt(v)}
 let fin=false;
@@ -304,7 +316,10 @@ function ended(){const k=key(cur);st.listens[k]=(st.listens[k]||0)+1;save();wind
   if(--left>0){startAt(cur);return}
   if(queue.length){const v=queue.shift();playV(v,1);if(!queue.length)queueCh=0;return}
   setBtns();if(queueCh===0&&$("playCh"))$("playCh").textContent=t("playCh")}
-aud.addEventListener("timeupdate",()=>{if(cur&&!aud.paused&&aud.currentTime>=span(cur)[1])finish()});
+aud.addEventListener("timeupdate",()=>{if(!cur||aud.paused)return;const [a,b]=span(cur),x=aud.currentTime;
+  // a seek can be ignored while the file is still loading (seen on iPhone): put it back on the right verse instead of playing the old one
+  if(Date.now()-t0<4000&&(x<a-0.6||x>b+0.6)){try{aud.currentTime=a}catch(e){}return}
+  if(x>=b)finish()});
 aud.addEventListener("ended",finish);aud.addEventListener("play",setBtns);aud.addEventListener("pause",setBtns);
 aud.addEventListener("error",()=>{if(cur&&aud.getAttribute("src"))speak(cur)});
 
@@ -339,7 +354,7 @@ function go(h){location.hash=h}
 function route(){
   chrome();if(!D)return;const h=location.hash.slice(1)||"today";let m;
   if((m=h.match(/^v-(\d+)-(\d+)$/))){show("verse","chapters");renderVerse(+m[1],+m[2]);
-    if(autoNext){autoNext=false;const nv=byKey[m[1]+"."+m[2]];if(nv){queue=[];queueCh=0;playV(nv,st.rep)}}}
+}
   else if((m=h.match(/^ch-(\d+)$/))){show("chapter","chapters");renderChapter(+m[1])}
   else if(h==="chapters"){show("chapters","chapters");renderChapters()}
   else if(h==="search"){show("search","search");renderSearch()}
@@ -349,7 +364,50 @@ function route(){
   else{show("today","today");renderToday()}
   setBtns();
 }
-document.addEventListener("click",e=>{if(e.target.closest("a.nextb,.nav2 a"))autoNext=true},true);
+document.addEventListener("click",e=>{const a=e.target.closest("a.nextb,.nav2 a");if(!a)return;
+  const m=(a.getAttribute("href")||"").match(/^#v-(\d+)-(\d+)$/);const nv=m&&byKey[m[1]+"."+m[2]];
+  if(nv){aud.pause();queue=[];queueCh=0;playV(nv,st.rep)}},true);
+/* life question */
+const STOP=new Set("the a an is am are i my me to of and in for it be how what why do does should can with on at this that when not so you your have has was will".split(" "));
+const TOPICS=[
+ ["anger angry temper irritat gussa krodh ગુસ્સ ક્રોધ ચિડ गुस्स क्रोध चिढ़","2.62 2.63 16.21"],
+ ["fear scared afraid anxious anxiety worry worried stress tension nervous ડર ચિંતા ટેન્શન ગભરા डर चिंता तनाव घबरा","2.47 18.66 6.35"],
+ ["exam result marks fail failure success competition પરીક્ષા પરિણામ નિષ્ફળ સફળ परीक्षा परिणाम असफल सफल","2.47 2.48 2.38"],
+ ["death died dying loss grief mourning passed away miss મૃત્યુ મરણ શોક ગુમાવ मृत्यु मौत शोक खो दिया","2.20 2.22 2.27"],
+ ["focus concentrate concentration distracted restless mind phone મન ધ્યાન એકાગ્ર मन ध्यान एकाग्र","6.26 6.35 6.5"],
+ ["lazy laziness procrastinat motivation tired આળસ પ્રેરણા आलस प्रेरणा","3.8 6.5 3.19"],
+ ["confused confusion decide decision choice dilemma મૂંઝવણ નિર્ણય દુવિધા उलझन निर्णय दुविधा","2.7 3.35 18.63"],
+ ["confidence self doubt worthless weak useless inferior આત્મવિશ્વાસ નબળ आत्मविश्वास कमज़ोर कमजोर","6.5 2.3 18.58"],
+ ["jealous jealousy envy compare comparison ઈર્ષ્યા સરખામણી ईर्ष्या जलन तुलना","12.13 3.35 18.47"],
+ ["greed desire want more money rich લોભ ઇચ્છા પૈસા लोभ इच्छा पैसा","2.70 3.37 16.21"],
+ ["alone lonely loneliness friend friends nobody એકલ મિત્ર अकेल मित्र दोस्त","6.30 9.29 12.13"],
+ ["ego pride proud arrogant અહંકાર ઘમંડ अहंकार घमंड","3.27 16.4 13.8"],
+ ["peace happy happiness sad unhappy depressed down શાંતિ ખુશ ઉદાસ દુઃખ शांति खुश उदास दुःख","2.66 2.70 5.21"],
+ ["job work career duty office business કામ નોકરી કર્તવ્ય काम नौकरी कर्तव्य","3.8 2.47 18.47"],
+ ["hurt insult forgive forgiveness betray અપમાન માફ ક્ષમા अपमान माफ़ क्षमा","12.18 16.3 12.19"],
+ ["god pray prayer faith devotion bhakti ભગવાન પ્રાર્થના ભક્તિ શ્રદ્ધા भगवान प्रार्थना भक्ति श्रद्धा","9.26 9.22 18.66"],
+ ["food eating diet overeat sleep ભોજન ખાવ ઊંઘ भोजन खाना नींद","6.17 17.8 6.16"],
+];
+function related(q){const nq=norm(q);
+  const hit=TOPICS.map(([kw,vs])=>[kw.split(" ").filter(k=>nq.includes(norm(k))).length,vs]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]);
+  if(hit.length)return hit[0][1].split(" ").map(k=>byKey[k]).filter(Boolean);const w=norm(q).split(/[^\p{L}\p{M}]+/u).filter(x=>x.length>2&&!STOP.has(x));if(!w.length)return[];
+  if(!qIdx)qIdx=V.map(v=>norm([v.sa,v.gu_script,v.iast,v.en,v.hi,v.gu].join(" ")));
+  return V.map((v,i)=>[w.reduce((n,x)=>n+(qIdx[i].includes(x)?1:0),0),v]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1])}
+function ansVerse(v){const m=st.lang==="en"?v.en:(v[st.lang]||v.en);return `<div class="ansv"><a href="#v-${v.c}-${v.v}">${esc(t("chap"))} ${num(v.c)} · ${num(v.v)} ›</a><div class="vl">${esc(line1(v))}</div><div>${esc(m)}</div></div>`}
+async function ask(){const q=$("askq").value.trim();if(q.length<5)return;const out=$("askOut");
+  const C=window.CLOUD,day=today();st.asks=st.asks&&st.asks.d===day?st.asks:{d:day,n:0};
+  const rel=related(q);
+  if(!C||!C.user()){out.innerHTML=`<p class="ctx">${esc(t("asksign"))}</p>${rel.map(ansVerse).join("")}`;return}
+  if(st.asks.n>=10){out.innerHTML=`<p class="ctx">${esc(t("asklimit"))}</p>`;return}
+  out.innerHTML=`<p class="ctx">${esc(t("askwait"))}</p>`;$("askBtn").disabled=true;
+  try{const r=await C.ask(q,{gu:"Gujarati",hi:"Hindi",en:"English"}[st.lang]);st.asks.n++;save();
+    const vs=(r.verses||[]).map(k=>byKey[String(k).trim()]).filter(Boolean).slice(0,3);
+    out.innerHTML=`<div class="ansr">${esc(r.answer||"")}</div>${vs.map(ansVerse).join("")}<p class="ctx" style="font-size:14px">${esc(t("asknote"))}</p>`}
+  catch(e){out.innerHTML=`<p class="ctx">${esc(t("askerr"))}</p>${rel.map(ansVerse).join("")}`}
+  finally{$("askBtn").disabled=false}}
+$("askBtn").addEventListener("click",ask);
+$("askMic").addEventListener("click",e=>{const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SRc)return;const r=new SRc();r.lang=st.lang==="gu"?"gu-IN":st.lang==="hi"?"hi-IN":"en-IN";
+  r.onresult=ev=>{$("askq").value=($("askq").value+" "+ev.results[0][0].transcript).trim()};r.onend=()=>e.target.classList.remove("live");try{r.start();e.target.classList.add("live")}catch(x){}});
 window.GP={st,save,esc,num,t,today,ymd,key,route,byKey,V:()=>V,D:()=>D};
 // remember the last screen so the home-screen app reopens where it was left
 window.addEventListener("hashchange",()=>{st.last=location.hash;save();route();window.scrollTo(0,0)});
