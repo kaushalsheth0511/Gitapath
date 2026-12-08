@@ -388,7 +388,7 @@ const P=st.pr=Object.assign({total:0,days:{},weeks:{},got:{},best:{},mean:{},bad
 const LV=[[0,"जिज्ञासु","જિજ્ઞાસુ","Jijñāsu"],[100,"साधक","સાધક","Sādhaka"],[500,"अभ्यासी","અભ્યાસી","Abhyāsī"],[1500,"भक्त","ભક્ત","Bhakta"],[4000,"ज्ञानी","જ્ઞાની","Jñānī"],[10000,"स्थितप्रज्ञ","સ્થિતપ્રજ્ઞ","Sthitaprajña"]];
 const lvName=l=>st.lang==="hi"?l[1]:st.lang==="gu"?l[2]:l[3];
 const level=()=>{let i=0;LV.forEach((l,j)=>{if(P.total>=l[0])i=j});return i};
-const BD=[["first","पहला श्लोक","પહેલો શ્લોક","First shloka"],["s7","७ दिन","૭ દિવસ","7-day streak"],["s30","३० दिन","૩૦ દિવસ","30-day streak"],["s108","१०८ दिन","૧૦૮ દિવસ","108-day streak"],["v108","१०८ श्लोक","૧૦૮ શ્લોક","108 shlokas"],["c12","भक्ति योग कंठस्थ","ભક્તિયોગ કંઠસ્થ","Chapter 12 by heart"],["v701","संपूर्ण गीता","સંપૂર્ણ ગીતા","Whole Gita"]];
+const BD=[["first","पहला श्लोक","પહેલો શ્લોક","First shloka"],["s7","७ दिन","૭ દિવસ","7-day streak"],["s30","३० दिन","૩૦ દિવસ","30-day streak"],["s108","१०८ दिन","૧૦૮ દિવસ","108-day streak"],["v108","१०८ श्लोक","૧૦૮ શ્લોક","108 shlokas"],["c12","भक्ति योग कंठस्थ","ભક્તિયોગ કંઠસ્થ","Chapter 12 by heart"],["c15","पुरुषोत्तम योग कंठस्थ","પુરુષોત્તમયોગ કંઠસ્થ","Chapter 15 by heart"]];
 const bName=b=>st.lang==="hi"?b[1]:st.lang==="gu"?b[2]:b[3];
 const today=G.today;
 function weekKey(){const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return G.ymd(d)}
@@ -400,7 +400,7 @@ function checkBadges(){const s=streakDays(),r=recited().length,add=[];
   const has=id=>P.badges.includes(id),give=id=>{if(!has(id)){P.badges.push(id);add.push(id)}};
   if(r>=1)give("first");if(s>=7)give("s7");if(s>=30)give("s30");if(s>=108)give("s108");if(r>=108)give("v108");if(r>=701)give("v701");
   for(let c=1;c<=18;c++)if(chapterDone(c,60))give("ch"+c);
-  if(chapterDone(12,80))give("c12");
+  if(chapterDone(12,80))give("c12");if(chapterDone(15,80))give("c15");
   return add}
 let tmr;function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("on");clearTimeout(tmr);tmr=setTimeout(()=>el.classList.remove("on"),1800)}
 function summary(){return{name:P.name||"",total:P.total,week:{k:weekKey(),pts:P.weeks[weekKey()]||0},streak:streakDays(),level:level(),badges:P.badges.slice(),recited:recited().length}}
@@ -453,7 +453,7 @@ window.PR={
     <div class="row"><input id="prName" placeholder="${esc(tt("name"))}" value="${esc(P.name)}" maxlength="40"><button class="pill" data-act="prName">${esc(tt("saveName"))}</button><button class="pill ghost" data-act="prOut">${esc(tt("signout"))}</button></div>`
     :`<p class="ctx">${esc(tt("signinWhy"))}</p><div class="row"><span>+91</span><input id="prPhone" inputmode="numeric" maxlength="10" placeholder="${esc(tt("phone"))}"><button class="pill" data-act="prOtp" id="prOtpBtn">${esc(tt("sendOtp"))}</button></div>
     <div class="row"><input id="prCode" inputmode="numeric" maxlength="6" placeholder="${esc(tt("otp"))}"><button class="pill" data-act="prVerify">${esc(tt("verify"))}</button></div><div id="prMsg" class="ctx"></div><div id="recap"></div>`;
-  const bd=[...BD.map(b=>[b[0],bName(b)]),...Array.from({length:18},(_,i)=>["ch"+(i+1),(st.lang==="en"?"Chapter ":st.lang==="hi"?"अध्याय ":"અધ્યાય ")+num(i+1)])];
+  const bd=[...BD.map(b=>[b[0],bName(b)]),...Array.from({length:18},(_,i)=>["ch"+(i+1),(st.lang==="en"?"Chapter ":st.lang==="hi"?"अध्याय ":"અધ્યાય ")+num(i+1)]),["v701",st.lang==="en"?"Whole Gita":st.lang==="hi"?"संपूर्ण गीता":"સંપૂર્ણ ગીતા"]];
   el.innerHTML=`<div class="prhero"><svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 38c0 9 11.6 16 26 16s26-7 26-16z" fill="#e5b53a"/><path d="M6 38h52" stroke="#9c6b10" stroke-width="3"/><path d="M32 8c-6 7-8.6 12.4-8.6 17a8.6 8.6 0 0 0 17.2 0C40.6 20.4 38 15 32 8z" fill="#f0831e"/><path d="M32 18c-2.6 3.4-3.6 5.6-3.6 7.6a3.6 3.6 0 0 0 7.2 0c0-2-1-4.2-3.6-7.6z" fill="#fff3c4"/></svg>
    <div><div class="sub">${esc(tt("total"))}</div><div class="big-n">${num(P.total)}</div><div class="lv">${esc(lvName(L))}${P.name?" · "+esc(P.name):""}</div>
    <div class="lvbar"><i style="width:${pct.toFixed(1)}%"></i></div><div class="sub">${N?esc(tt("next"))+": "+esc(lvName(N))+" ("+num(N[0])+")":""}</div></div></div>
