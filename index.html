@@ -338,7 +338,9 @@ function route(){
   setBtns();
 }
 window.GP={st,save,esc,num,t,today,ymd,key,route,byKey,V:()=>V,D:()=>D};
-window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
+// remember the last screen so the home-screen app reopens where it was left
+window.addEventListener("hashchange",()=>{st.last=location.hash;save();route();window.scrollTo(0,0)});
+if(!location.hash&&st.last&&st.last!=="#today")history.replaceState(null,"",st.last);
 chrome();
 fetch("gita.json").then(r=>r.json()).then(d=>{D=d;V=d.verses;V.forEach(v=>byKey[key(v)]=v);window.PR?.init();route()}).catch(()=>{$("todayBody").innerHTML='<p class="empty">Could not load the verses. Please reload.</p>'});
 if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
