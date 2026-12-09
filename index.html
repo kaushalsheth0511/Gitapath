@@ -557,7 +557,7 @@ function start(){close();spot=document.createElement("div");spot.id="tourSpot";c
   card.addEventListener("click",e=>{const b=e.target.closest("[data-tour]");if(!b)return;const a=b.dataset.tour;a==="skip"?close():go(i+(a==="next"?1:-1))});go(0)}
 window.TOUR={start,relang(){if(i>=0)go(i)}};
 document.getElementById("tourBtn").addEventListener("click",start);
-const wait=setInterval(()=>{if(document.querySelector("#todayBody .player")||document.querySelector("#todayBody .card")){clearInterval(wait);if(!st.toured&&!/^#(v-|ch-)/.test(location.hash))setTimeout(start,700)}},300);
+const wait=setInterval(()=>{if(document.querySelector("#todayBody .player")||document.querySelector("#todayBody .card")){clearInterval(wait);let seen=st.toured;try{seen=seen||localStorage.getItem("gitapath.toured")}catch(e){}if(!seen&&!/^#(v-|ch-)/.test(location.hash)){st.toured=1;G.save();try{localStorage.setItem("gitapath.toured","1")}catch(e){}setTimeout(start,700)}}},300);
 setTimeout(()=>clearInterval(wait),15000);
 })();
 </script>
