@@ -51,6 +51,17 @@ Return only JSON: {"answer": "...", "verses": ["2.47"]}`,
       const r = await model.generateContent(question);
       return JSON.parse(r.response.text());
     },
+    // Name in Gujarati and Hindi script, written the way the family would spell it.
+    async translit(name) {
+      const { getAI, getGenerativeModel, GoogleAIBackend } = await import("https://www.gstatic.com/firebasejs/12.0.0/firebase-ai.js");
+      const model = getGenerativeModel(getAI(app, { backend: new GoogleAIBackend() }), {
+        model: "gemini-2.5-flash",
+        systemInstruction: 'Transliterate the given Indian person name into Gujarati script and Hindi (Devanagari) script, spelled the way Indian families normally write it (e.g. "Kaushal Sheth" -> {"gu":"કૌશલ શેઠ","hi":"कौशल शेठ"}). Keep the same words; do not translate. Return only JSON {"gu":"...","hi":"..."}.',
+        generationConfig: { responseMimeType: "application/json", temperature: 0, maxOutputTokens: 100 },
+      });
+      const r = await model.generateContent(String(name).slice(0, 40));
+      return JSON.parse(r.response.text());
+    },
     saveMeaning(k, text) {
       if (!user) return;
       setDoc(doc(db, "users", user.uid, "meanings", k.replace(".", "_")), { k, text, at: serverTimestamp() }).catch(() => {});

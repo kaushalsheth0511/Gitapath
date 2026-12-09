@@ -343,23 +343,25 @@ $("playCh").addEventListener("click",e=>{const n=+e.currentTarget.dataset.ch;
   const vs=V.filter(v=>v.c===n);queueCh=n;queue=vs.slice(1);playV(vs[0],1);e.currentTarget.textContent=t("stop")});
 $("langSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.lang=b.dataset.l;save();qIdx=null;route();window.TOUR&&TOUR.relang()});
 
+const DICT={};"sheth:शेठ seth:शेठ shah:शाह patel:पटेल mehta:मेहता|મહેતા desai:देसाई joshi:जोशी trivedi:त्रिवेदी pandya:पंड्या bhatt:भट्ट thakkar:ठक्कर doshi:दोशी parikh:पारीख|પરીખ vyas:व्यास modi:मोदी gandhi:गांधी raval:रावल dave:दवे solanki:सोलंकी chauhan:चौहान jadeja:जडेजा kotak:कोटक vora:वोरा kapadia:कापडिया thakor:ठाकोर parmar:परमार rathod:राठोड makwana:मकवाणा panchal:पांचाल mistry:मिस्त्री soni:सोनी acharya:आचार्य upadhyay:उपाध्याय sharma:शर्मा gupta:गुप्ता agarwal:अग्रवाल jain:जैन singh:सिंह kumar:कुमार verma:वर्मा yadav:यादव rajput:राजपूत chaudhary:चौधरी purohit:पुरोहित bhavsar:भावसार nayak:नायक radha:राधा rahul:राहुल krishna:कृष्ण ram:राम raj:राज ravi:रवि hari:हरि kahaan:कहान parth:पार्थ arjun:अर्जुन ganesh:गणेश mahesh:महेश suresh:सुरेश ramesh:रमेश dinesh:दिनेश rajesh:राजेश nilesh:नीलेश jayesh:जयेश hitesh:हितेश ketan:केतन chirag:चिराग nikhil:निखिल kiran:किरण sanjay:संजय vijay:विजय ajay:अजय anand:आनंद manish:मनीष ashish:आशीष harsh:हर्ष dhruv:ध्रुव krish:कृष shreya:श्रेया riya:रिया diya:दिया nidhi:निधि komal:कोमल kajal:काजल payal:पायल bhavna:भावना kavita:कविता sunita:सुनीता geeta:गीता gita:गीता sita:सीता laxmi:लक्ष्मी parvati:पार्वती ananya:अनन्या aditya:आदित्य aarav:आरव vihaan:विहान reyansh:रेयांश ayaan:अयान dev:देव kush:कुश jay:जय meet:मीत het:हेत tirth:तीर्थ neel:नील hiral:हिरल kaushal:कौशल halani:हालाणी".split(" ").forEach(p=>{const [k,v]=p.split(":");DICT[k]=v.split("|")});
 function nameIn(name,sc){name=(name||"").trim();if(!name||sc==="en")return name;
   const OFF=sc==="gu"?0x180:0,shift=s=>OFF?s.replace(/[ऀ-ॿ]/g,c=>String.fromCharCode(c.charCodeAt(0)+OFF)):s;
   if(/[઀-૿]/.test(name))return sc==="gu"?name:name.replace(/[઀-૿]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x180));
   if(/[ऀ-ॿ]/.test(name))return shift(name);
   const C={chh:"छ",ksh:"क्ष",kh:"ख",gh:"घ",ch:"च",jh:"झ",th:"थ",dh:"ध",ph:"फ",bh:"भ",sh:"श",gy:"ज्ञ",k:"क",g:"ग",c:"क",j:"ज",t:"त",d:"द",n:"न",p:"प",b:"ब",m:"म",y:"य",r:"र",l:"ल",v:"व",w:"व",s:"स",h:"ह",f:"फ",z:"ज",x:"क्स",q:"क"};
   const V={aa:["आ","ा"],ai:["ऐ","ै"],au:["औ","ौ"],ou:["औ","ौ"],ee:["ई","ी"],ii:["ई","ी"],oo:["ऊ","ू"],uu:["ऊ","ू"],a:["अ",""],i:["इ","ि"],u:["उ","ु"],e:["ए","े"],o:["ओ","ो"]};
-  const word=w=>{w=w.toLowerCase().replace(/[^a-z]/g,"");let out="",i=0,prevC=false;
+  const word=w=>{w=w.toLowerCase().replace(/[^a-z]/g,"");const d=DICT[w];if(d)return sc==="gu"&&d[1]?"\u0000"+d[1]:d[0];
+    w=w.replace(/([^aeiou])y$/,"$1ee").replace(/ia$/,"iya").replace(/([^aeiou])i$/,"$1ee");let out="",i=0,prevC=false;
     while(i<w.length){let m=null;
       for(const L of [3,2,1]){const s=w.substr(i,L);if(C[s]){m=["c",s];break}if(V[s]){m=["v",s];break}}
       if(!m){i++;continue}
       if(m[0]==="c"){if(prevC)out+="्";out+=C[m[1]];prevC=true}
       else{const last=i+m[1].length>=w.length;
-        if(prevC)out+=(m[1]==="a"&&last&&out.length>1)?"ा":V[m[1]][1];else out+=V[m[1]][0];prevC=false}
+        if(prevC)out+=(m[1]==="a"&&last&&out.length>1)?"ा":V[m[1]][1];else out+=(m[1]==="ai"&&last&&i>0)?"ई":V[m[1]][0];prevC=false}
       i+=m[1].length}
     return out};
   let r=name.split(/\s+/).map(word).join(" ");
-  if(sc==="gu"){r=shift(r);r=r.replace(/જ/g,(c,i)=>c)}return r}
+  return r.split(" ").map(x=>x[0]==="\u0000"?x.slice(1):shift(x)).join(" ")}
 window.nameIn=nameIn;
 function greet(){const p=st.pr||{},f=(p.name||"").trim().split(/\s+/)[0],n=((st.lang==="gu"?(p.nameGu||nameIn(p.name,"gu")):st.lang==="hi"?(p.nameHi||nameIn(p.name,"hi")):f)||"").split(/\s+/)[0];$("tagline").textContent=n?({gu:"જય શ્રી કૃષ્ણ",hi:"जय श्री कृष्ण",en:"Jai Shree Krishna"}[st.lang])+", "+n:t("tag")}
 window.greet=greet;
@@ -576,6 +578,8 @@ function checkBadges(){const s=streakDays(),r=recited().length,add=[];
   if(chapterDone(12,80))give("c12");if(chapterDone(15,80))give("c15");
   return add}
 let tmr;function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("on");clearTimeout(tmr);tmr=setTimeout(()=>el.classList.remove("on"),1800)}
+function aiNames(){const C=window.CLOUD,n=P.name;if(!C?.translit||!n||/[^\x00-\x7F]/.test(n))return;
+  C.translit(n).then(r=>{if(P.name!==n)return;if(r?.gu)P.nameGu=r.gu.trim().slice(0,40);if(r?.hi)P.nameHi=r.hi.trim().slice(0,40);save();window.greet&&window.greet();C.push(summary());if(location.hash==="#prasadam")window.PR.render()}).catch(()=>{})}
 function summary(){return{name:P.name||"",nameGu:P.nameGu||"",nameHi:P.nameHi||"",total:P.total,week:{k:weekKey(),pts:P.weeks[weekKey()]||0},streak:streakDays(),level:level(),badges:P.badges.slice(),recited:recited().length}}
 function award(type,k,base){const id=today()+"|"+type+"|"+k;if(P.got[id])return 0;
   const pts=Math.round(base*mult());P.got[id]=pts;P.total+=pts;P.days[today()]=(P.days[today()]||0)+pts;const w=weekKey();P.weeks[w]=(P.weeks[w]||0)+pts;
@@ -644,12 +648,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(
   else if(a==="dictate")dictate(k,b);
   else if(a==="meanSubmit")submitMeaning(k);
   else if(a==="prOtp"){const nm=(document.getElementById("prName0").value||"").trim().slice(0,40);if(nm.length<2){document.getElementById("prMsg").textContent=tt("name")+"?";document.getElementById("prName0").focus();return}
-    P.name=nm;save();window.greet&&window.greet();
+    if(nm!==P.name){P.name=nm;P.nameGu=P.nameHi="";aiNames()}save();window.greet&&window.greet();
     const n=(document.getElementById("prPhone").value||"").replace(/\D/g,"");if(n.length!==10){document.getElementById("prMsg").textContent=tt("phone")+"?";return}
     b.disabled=true;C.sendOtp("+91"+n,"recap").then(()=>{document.getElementById("prMsg").textContent="OTP ✓"}).catch(er=>{b.disabled=false;document.getElementById("prMsg").textContent=er.message||String(er)})}
   else if(a==="prVerify"){C.verifyOtp(document.getElementById("prCode").value.trim()).then(()=>{C.push(summary());window.PR.render()}).catch(er=>{document.getElementById("prMsg").textContent=er.message||String(er)})}
   else if(a==="prName"){const v=document.getElementById("prName").value.trim().slice(0,40);
-    if(st.lang==="en"){if(v!==P.name){P.name=v;P.nameGu="";P.nameHi=""}}
+    if(st.lang==="en"){if(v!==P.name){P.name=v;P.nameGu="";P.nameHi="";aiNames()}}
     else{const f=st.lang==="gu"?"nameGu":"nameHi";P[f]=v===window.nameIn(P.name,st.lang)?"":v;if(!P.name)P.name=v}save();window.greet&&window.greet();C?.push(summary());window.PR.render();toast("✓")}
   else if(a==="prOut"){C?.logout().then(()=>window.PR.render())}
 });
