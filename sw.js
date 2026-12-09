@@ -1,5 +1,5 @@
 // Gita Path offline cache: app shell + verse data up front, audio cached as it is played.
-const SHELL = "gitapath-shell-v12", AUDIO = "gitapath-audio-v2";
+const SHELL = "gitapath-shell-v13", AUDIO = "gitapath-audio-v2";
 const FILES = ["./", "index.html", "gita.json", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "cloud.js", "trivia.json"];
 self.addEventListener("install", e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => ![SHELL, AUDIO].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())));
