@@ -342,10 +342,12 @@ $("playCh").addEventListener("click",e=>{const n=+e.currentTarget.dataset.ch;
   const vs=V.filter(v=>v.c===n);queueCh=n;queue=vs.slice(1);playV(vs[0],1);e.currentTarget.textContent=t("stop")});
 $("langSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.lang=b.dataset.l;save();qIdx=null;route()});
 
+function greet(){const n=(st.pr&&st.pr.name||"").trim().split(/\s+/)[0];$("tagline").textContent=n?({gu:"જય શ્રી કૃષ્ણ",hi:"जय श्री कृष्ण",en:"Jai Shree Krishna"}[st.lang])+", "+n:t("tag")}
+window.greet=greet;
 function chrome(){
   document.documentElement.lang=st.lang;
   document.querySelectorAll("[data-s]").forEach(el=>el.textContent=t(el.dataset.s));
-  $("tagline").textContent=t("tag");
+  greet();
   document.querySelectorAll("#langSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===st.lang));
 }
 const views=["today","verse","chapters","chapter","search","saved","prasad","trivia"];
@@ -523,7 +525,7 @@ window.PR={
   const pct=N?Math.min(100,(P.total-L[0])/(N[0]-L[0])*100):100;const C=window.CLOUD,u=C?.user?.();
   const signin=!C?`<p class="ctx">${esc(tt("cloudOff"))}</p>`:u?`<p class="ctx">${esc(tt("signedAs"))} ${esc(u.phoneNumber||"")}</p>
     <div class="row"><input id="prName" placeholder="${esc(tt("name"))}" value="${esc(P.name)}" maxlength="40"><button class="pill" data-act="prName">${esc(tt("saveName"))}</button><button class="pill ghost" data-act="prOut">${esc(tt("signout"))}</button></div>`
-    :`<p class="ctx">${esc(tt("signinWhy"))}</p><div class="row"><span>+91</span><input id="prPhone" inputmode="numeric" maxlength="10" placeholder="${esc(tt("phone"))}"><button class="pill" data-act="prOtp" id="prOtpBtn">${esc(tt("sendOtp"))}</button></div>
+    :`<p class="ctx">${esc(tt("signinWhy"))}</p><div class="row"><input id="prName0" placeholder="${esc(tt("name"))}" value="${esc(P.name)}" maxlength="40" autocomplete="name"></div><div class="row"><span>+91</span><input id="prPhone" inputmode="numeric" maxlength="10" placeholder="${esc(tt("phone"))}"><button class="pill" data-act="prOtp" id="prOtpBtn">${esc(tt("sendOtp"))}</button></div>
     <div class="row"><input id="prCode" inputmode="numeric" maxlength="6" placeholder="${esc(tt("otp"))}"><button class="pill" data-act="prVerify">${esc(tt("verify"))}</button></div><div id="prMsg" class="ctx"></div><div id="recap"></div>`;
   const bd=[...BD.map(b=>[b[0],bName(b)]),...Array.from({length:18},(_,i)=>["ch"+(i+1),(st.lang==="en"?"Chapter ":st.lang==="hi"?"अध्याय ":"અધ્યાય ")+num(i+1)]),["v701",st.lang==="en"?"Whole Gita":st.lang==="hi"?"संपूर्ण गीता":"સંપૂર્ણ ગીતા"]];
   el.innerHTML=`<div class="prhero"><svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 38c0 9 11.6 16 26 16s26-7 26-16z" fill="#e5b53a"/><path d="M6 38h52" stroke="#9c6b10" stroke-width="3"/><path d="M32 8c-6 7-8.6 12.4-8.6 17a8.6 8.6 0 0 0 17.2 0C40.6 20.4 38 15 32 8z" fill="#f0831e"/><path d="M32 18c-2.6 3.4-3.6 5.6-3.6 7.6a3.6 3.6 0 0 0 7.2 0c0-2-1-4.2-3.6-7.6z" fill="#fff3c4"/></svg>
@@ -533,7 +535,7 @@ window.PR={
   <h2 class="prh">${esc(tt("signin"))}</h2><div class="signin">${signin}</div>
   <h2 class="prh">${esc(tt("badges"))}</h2><div class="badges">${bd.map(([id,n])=>`<div class="bdg ${P.badges.includes(id)?"":"off"}"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#e5b53a"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fff" stroke-width="2"/><path d="M20 11l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#fff"/></svg>${esc(n)}</div>`).join("")}</div>
   <h2 class="prh">${esc(tt("how"))}</h2><table class="ptab">${tt("rows").map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>`},
- merge(remote){if(remote&&remote.total>P.total){const d=remote.total-P.total;P.total=remote.total}if(remote?.name&&!P.name)P.name=remote.name;
+ merge(remote){if(remote&&remote.total>P.total){const d=remote.total-P.total;P.total=remote.total}if(remote?.name&&!P.name){P.name=remote.name;window.greet&&window.greet()}
   (remote?.badges||[]).forEach(b=>{if(!P.badges.includes(b))P.badges.push(b)});save();window.CLOUD?.push(summary());if(location.hash==="#prasadam")this.render()},
  summary,
  score:matchScore
@@ -542,10 +544,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(
   if(a==="recite")startRec(k,b);
   else if(a==="dictate")dictate(k,b);
   else if(a==="meanSubmit")submitMeaning(k);
-  else if(a==="prOtp"){const n=(document.getElementById("prPhone").value||"").replace(/\D/g,"");if(n.length!==10){document.getElementById("prMsg").textContent=tt("phone")+"?";return}
+  else if(a==="prOtp"){const nm=(document.getElementById("prName0").value||"").trim().slice(0,40);if(nm.length<2){document.getElementById("prMsg").textContent=tt("name")+"?";document.getElementById("prName0").focus();return}
+    P.name=nm;save();window.greet&&window.greet();
+    const n=(document.getElementById("prPhone").value||"").replace(/\D/g,"");if(n.length!==10){document.getElementById("prMsg").textContent=tt("phone")+"?";return}
     b.disabled=true;C.sendOtp("+91"+n,"recap").then(()=>{document.getElementById("prMsg").textContent="OTP ✓"}).catch(er=>{b.disabled=false;document.getElementById("prMsg").textContent=er.message||String(er)})}
-  else if(a==="prVerify"){C.verifyOtp(document.getElementById("prCode").value.trim()).then(()=>window.PR.render()).catch(er=>{document.getElementById("prMsg").textContent=er.message||String(er)})}
-  else if(a==="prName"){P.name=document.getElementById("prName").value.trim().slice(0,40);save();C?.push(summary());window.PR.render();toast("✓")}
+  else if(a==="prVerify"){C.verifyOtp(document.getElementById("prCode").value.trim()).then(()=>{C.push(summary());window.PR.render()}).catch(er=>{document.getElementById("prMsg").textContent=er.message||String(er)})}
+  else if(a==="prName"){P.name=document.getElementById("prName").value.trim().slice(0,40);save();window.greet&&window.greet();C?.push(summary());window.PR.render();toast("✓")}
   else if(a==="prOut"){C?.logout().then(()=>window.PR.render())}
 });
 }
