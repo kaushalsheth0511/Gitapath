@@ -32,7 +32,8 @@ if (cfg && cfg.apiKey) {
     push,
     async sendOtp(phone, containerId) {
       if (!verifier) verifier = new RecaptchaVerifier(auth, containerId, { size: "invisible" });
-      confirmation = await signInWithPhoneNumber(auth, phone, verifier);
+      try { confirmation = await signInWithPhoneNumber(auth, phone, verifier); }
+      catch (e) { try { verifier.clear(); } catch (x) {} verifier = null; throw e; }
     },
     async verifyOtp(code) {
       if (!confirmation) throw new Error("Send OTP first");
