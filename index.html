@@ -407,7 +407,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("a.nextb,.nav2 a"
 /* life question */
 const STOP=new Set("the a an is am are i my me to of and in for it be how what why do does should can with on at this that when not so you your have has was will".split(" "));
 const TOPICS=[
- ["peer pressure wrong bully bullying teen teenager young youth student college school relevant relevance purpose kishor yuva કિશોર યુવા યુવાન વિદ્યાર્થી કોલેજ શાળા હેતુ किशोर युवा युवक छात्र विद्यार्थी कॉलेज स्कूल उद्देश्य","6.5 2.47 6.17"],
+ ["peer pressure bully bullying teen teenager young youth student college school relevant relevance purpose kishor yuva કિશોર યુવા યુવાન વિદ્યાર્થી કોલેજ શાળા હેતુ किशोर युवा युवक छात्र विद्यार्थी कॉलेज स्कूल उद्देश्य","6.5 2.47 6.17"],
  ["anger angry temper irritat gussa krodh ગુસ્સ ક્રોધ ચિડ गुस्स क्रोध चिढ़","2.62 2.63 16.21"],
  ["exam result marks fail failure success competition પરીક્ષા પરિણામ નિષ્ફળ સફળ परीक्षा परिणाम असफल सफल","2.47 2.48 2.38"],
  ["fear scared afraid anxious anxiety worry worried stress tension nervous ડર ચિંતા ટેન્શન ગભરા डर चिंता तनाव घबरा","2.47 18.66 6.35"],
@@ -446,7 +446,7 @@ function guideHTML(){const g=relTopic>=0?GUIDE[relTopic]:relTopic===-2?GUIDE_GEN
 async function ask(){const q=$("askq").value.trim();if(q.length<5)return;const out=$("askOut");
   const C=window.CLOUD,day=today();st.asks=st.asks&&st.asks.d===day?st.asks:{d:day,n:0};
   const rel=related(q);
-  if(!C||!C.user()){out.innerHTML=fallbackHTML(q,rel,`<p class="ctx" style="font-size:14px;margin-top:12px">${esc(t("asksign"))}</p>`);return}
+  if(!C||!C.ask){out.innerHTML=fallbackHTML(q,rel,"");return}
   if(st.asks.n>=10){out.innerHTML=`<p class="ctx">${esc(t("asklimit"))}</p>`;return}
   out.innerHTML=`<p class="ctx">${esc(t("askwait"))}</p>`;$("askBtn").disabled=true;
   try{const hints=rel.map(v=>`${v.c}.${v.v}: ${v.en}`).join("\n");

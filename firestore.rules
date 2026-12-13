@@ -15,10 +15,9 @@ service cloud.firestore {
           && (request.resource == null || request.resource.data.text.size() <= 2000);
       }
     }
-    // Anonymous ratings of life-question answers: anyone signed in may add one; nobody can read them from the app.
+    // Anonymous ratings of life-question answers: anyone may add one; nobody can read them from the app.
     match /feedback/{id} {
-      allow create: if request.auth != null
-        && request.resource.data.keys().hasOnly(['q','lang','r','story','verses','ans','ts'])
+      allow create: if request.resource.data.keys().hasOnly(['q','lang','r','story','verses','ans','ts'])
         && request.resource.data.q is string && request.resource.data.q.size() <= 500
         && request.resource.data.r in [1, -1]
         && (!('ans' in request.resource.data) || request.resource.data.ans.size() <= 3000);

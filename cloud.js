@@ -90,7 +90,6 @@ Safety: if the message suggests self-harm, suicide, abuse or danger, put care fi
     },
     // Anonymous feedback on an answer (no name, no phone, no uid) - used to improve the answers.
     feedback(data) {
-      if (!user) return Promise.resolve();
       return addDoc(collection(db, "feedback"), { ...data, ts: serverTimestamp() }).catch(() => {});
     },
     // Name in Gujarati and Hindi script, written the way the family would spell it.
