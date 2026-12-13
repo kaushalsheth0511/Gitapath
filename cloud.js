@@ -38,7 +38,7 @@ if (cfg && cfg.apiKey) {
     let last;
     for (const m of list) {
       try { const r = await make(m).generateContent(prompt); try { localStorage.setItem(sk, m); } catch (e) {} return r; }
-      catch (e) { last = e; if (!/404|not found|no longer available/i.test(String(e && e.message))) throw e; }
+      catch (e) { last = e; if (!/404|not found|no longer available|enforce Firebase App Check/i.test(String(e && e.message))) throw e; }
     }
     throw last;
   }
