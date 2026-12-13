@@ -30,13 +30,14 @@ if (cfg && cfg.apiKey) {
   };
 
   // Gemini model names change over time; try the best one first and remember whichever works.
-  const MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite"];
-  async function gen(make, prompt) {
-    let saved = null; try { saved = localStorage.getItem("gp.model"); } catch (e) {}
-    const list = saved && MODELS.includes(saved) ? [saved, ...MODELS.filter(m => m !== saved)] : MODELS;
+  const MODELS = ["gemini-3.5-pro", "gemini-3.5-flash", "gemini-3.5-flash-lite"]; // answers: best first
+  const FAST = ["gemini-3.5-flash", "gemini-3.5-flash-lite"];                      // small jobs (name spelling)
+  async function gen(make, prompt, models = MODELS) {
+    const sk = "gp.model." + models[0]; let saved = null; try { saved = localStorage.getItem(sk); } catch (e) {}
+    const list = saved && models.includes(saved) ? [saved, ...models.filter(m => m !== saved)] : models;
     let last;
     for (const m of list) {
-      try { const r = await make(m).generateContent(prompt); try { localStorage.setItem("gp.model", m); } catch (e) {} return r; }
+      try { const r = await make(m).generateContent(prompt); try { localStorage.setItem(sk, m); } catch (e) {} return r; }
       catch (e) { last = e; if (!/404|not found|no longer available/i.test(String(e && e.message))) throw e; }
     }
     throw last;
@@ -109,7 +110,7 @@ Safety: if the message suggests self-harm, suicide, abuse or danger, put care fi
         systemInstruction: 'Transliterate the given Indian person name into Gujarati script and Hindi (Devanagari) script, spelled the way Indian families normally write it (e.g. "Kaushal Sheth" -> {"gu":"કૌશલ શેઠ","hi":"कौशल शेठ"}). Keep the same words; do not translate. Return only JSON {"gu":"...","hi":"..."}.',
         generationConfig: { responseMimeType: "application/json", temperature: 0, maxOutputTokens: 100 },
       });
-      const r = await gen(make, String(name).slice(0, 40));
+      const r = await gen(make, String(name).slice(0, 40), FAST);
       return JSON.parse(r.response.text());
     },
     saveMeaning(k, text) {
