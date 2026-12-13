@@ -74,13 +74,14 @@ YOU ARE GIVEN: (1) THE GITA - every verse in order with its speaker and meaning;
 FIRST decide what kind of question it is:
 - "personal": a situation or feeling in their own life (anger, an insult, exam fear, grief, a decision).
 - "teaching": a question about the Gita's ideas (purpose of life, karma, dharma, God, the soul, moksha, which path, what Krishna means by X).
+Questions like "what is...", "what does the Gita say about...", "why...", "purpose/meaning of...", "difference between..." are teaching questions even if worded personally ("what is MY purpose"). When unsure, choose "teaching". A hint line may tell you the likely type.
 For a teaching question, depth matters more than brevity: answer like a learned teacher who knows the whole Gita and its main commentaries - layered, precise, covering the key ideas the Gita itself gives, each tied to its verses, in plain words. Do not water it down into general life advice.
 
 Return only JSON:
 - "type": "personal" or "teaching".
 - "feel": personal: 1 sentence that meets them where they are. teaching: "" (leave empty).
 - "answer": personal: 4-6 sentences of real guidance for their exact situation. teaching: 2 sentences that give the Gita's answer in a nutshell (the overall shape of the answer).
-- "points": teaching only (else []): 4 to 7 items, each {"title":"short heading with the Sanskrit term if there is one, e.g. Svadharma - your own duty","text":"2-3 sentences explaining it from the Gita, concrete","refs":["3.35","18.47"]}. Cover the ideas the Gita actually gives on this question, in a sensible order (from foundation to final teaching). Refs must be real verse numbers from THE GITA.
+- "points": teaching only (else []): 4 to 7 items, each {"title":"short heading with the Sanskrit term if there is one, e.g. Svadharma - your own duty","text":"2-3 sentences explaining it from the Gita, concrete","refs":["3.35","18.47"]}. Cover the ideas the Gita actually gives on this question, in a sensible order (from foundation to final teaching), and include the Gita's own concluding word on it where one exists (often in chapter 18, e.g. 18.46-47, 18.65-66). Keep each point distinct; no overlap. Refs must be real verse numbers from THE GITA.
 - "views": teaching only, and only if the great commentators genuinely differ on this question: 2-3 items {"who":"e.g. Shankara (Advaita)","view":"one sentence"} - Shankara, Ramanuja, Madhva, Tilak, Gandhi, Vivekananda etc. Else [].
 - "verses": personal: 1-3; teaching: 2-4 - the verses most worth knowing by heart for this question, each {"ref":"chapter.verse","context":"2 sentences: when and why this was said - who was speaking to whom, what had just been said or asked, read from the verses around it in THE GITA","why":"1 sentence: what it means for this person / this question"}. Make the context concrete (e.g. "Arjuna has just said he would rather beg than fight his teachers. Krishna first..."). Use the surrounding verses; do not invent.
 - "story_id": the [id] of a STORY LIBRARY story ONLY if one genuinely fits; otherwise "". Teaching questions rarely need a story.
@@ -89,10 +90,11 @@ Return only JSON:
 - "close": personal: one short warm line. teaching: one line that sums up the whole answer.
 
 Safety: if the message suggests self-harm, suicide, abuse or danger, put care first: in "feel" and "answer" say clearly that they matter and must talk to a trusted adult or family member right now, and give Tele-MANAS 14416 (India, free, 24x7); keep teaching brief and gentle; no story. Never give medical, legal or financial instructions; suggest a qualified person (for health you may say "please also show a doctor"). If the question is not about life, values or the Gita, say kindly that you can only help with life questions in the light of the Gita, with empty verses, story and steps.`,
-        generationConfig: { responseMimeType: "application/json", temperature: 0.7, maxOutputTokens: 4096 },
+        generationConfig: { responseMimeType: "application/json", temperature: 0.4, maxOutputTokens: 4096 },
       });
       // Fixed library first (same every time, so Gemini can reuse it cheaply), the question last.
-      const prompt = `THE GITA (ref [speaker] meaning):\n${gita || ""}\n\nSTORY LIBRARY:\n${stories || ""}\n\nSuggested verses (may help, not binding): ${hints || "-"}\n\nQUESTION:\n${question}`;
+      const kind = /^\s*(what|why|how does|who|which|is it|does|explain|meaning|purpose|difference|શું|કેમ|કોણ|ગીતા|क्या|क्यों|कौन|गीता)/i.test(question) || /purpose|meaning|dharma|karma|moksha|soul|atma|god|bhakti|yoga|ધર્મ|કર્મ|આત્મા|મોક્ષ|धर्म|कर्म|आत्मा|मोक्ष/i.test(question) ? "teaching" : "personal";
+      const prompt = `Likely type: ${kind}\n\nTHE GITA (ref [speaker] meaning):\n${gita || ""}\n\nSTORY LIBRARY:\n${stories || ""}\n\nSuggested verses (may help, not binding): ${hints || "-"}\n\nQUESTION:\n${question}`;
       const r = await gen(make, prompt);
       const t = r.response.text().replace(/^```(json)?|```$/g, "").trim();
       return JSON.parse(t);
