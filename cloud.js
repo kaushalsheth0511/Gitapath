@@ -11,8 +11,9 @@ try { const r = await fetch("/__/firebase/init.json"); if (r.ok) cfg = await r.j
 if (cfg && cfg.apiKey) {
   const app = initializeApp(cfg);
   // App Check: proves requests come from this app (needed when AI Logic enforcement is on). Site key is public.
-  // ?noac in the address skips App Check (for testing whether it causes errors).
-  if (!/[?&]noac\b/.test(location.search)) try {
+  // App Check is OFF for now: its tokens are being rejected as invalid, and with AI Logic in Monitoring mode
+  // requests without a token are allowed. Open the site with ?ac to test App Check; switch it back on before 21 Jan 2027.
+  if (/[?&]ac\b/.test(location.search)) try {
     initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider("6LelvUYuAAAAANYRxDJQRYEy0Kst50KRI1PiV33B"), isTokenAutoRefreshEnabled: true });
   } catch (e) { console.warn("appcheck", e); }
   const auth = getAuth(app);
