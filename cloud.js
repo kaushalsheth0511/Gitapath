@@ -2,6 +2,7 @@
 // Works only on Firebase Hosting (gitashloka.web.app), which serves the project config at /__/firebase/init.json.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app-check.js";
 import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 let cfg = null;
@@ -9,6 +10,10 @@ try { const r = await fetch("/__/firebase/init.json"); if (r.ok) cfg = await r.j
 
 if (cfg && cfg.apiKey) {
   const app = initializeApp(cfg);
+  // App Check: proves requests come from this app (needed when AI Logic enforcement is on). Site key is public.
+  try {
+    initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider("6LelvUYuAAAAANYRxDJQRYEy0Kst50KRI1PiV33B"), isTokenAutoRefreshEnabled: true });
+  } catch (e) { console.warn("appcheck", e); }
   const auth = getAuth(app);
   const db = getFirestore(app);
   let confirmation = null, verifier = null, timer = null, last = null, user = null;
