@@ -29,6 +29,19 @@ if (cfg && cfg.apiKey) {
     }, 1500);
   };
 
+  // Gemini model names change over time; try the best one first and remember whichever works.
+  const MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite"];
+  async function gen(make, prompt) {
+    let saved = null; try { saved = localStorage.getItem("gp.model"); } catch (e) {}
+    const list = saved && MODELS.includes(saved) ? [saved, ...MODELS.filter(m => m !== saved)] : MODELS;
+    let last;
+    for (const m of list) {
+      try { const r = await make(m).generateContent(prompt); try { localStorage.setItem("gp.model", m); } catch (e) {} return r; }
+      catch (e) { last = e; if (!/404|not found|no longer available/i.test(String(e && e.message))) throw e; }
+    }
+    throw last;
+  }
+
   window.CLOUD = {
     user: () => user,
     push,
@@ -46,8 +59,8 @@ if (cfg && cfg.apiKey) {
     async ask(question, langName, hints, stories, gita) {
       const { getAI, getGenerativeModel, GoogleAIBackend } = await import("https://www.gstatic.com/firebasejs/12.0.0/firebase-ai.js");
       const ai = getAI(app, { backend: new GoogleAIBackend() });
-      const model = getGenerativeModel(ai, {
-        model: "gemini-2.5-flash",
+      const make = (m) => getGenerativeModel(ai, {
+        model: m,
         systemInstruction: `You are the voice of a family Bhagavad Gita app used by adults and children in India. Someone shares a real question from their life. Answer the way a respected Indian elder or a good school teacher would talk to them at home - warm, simple, direct, with quiet confidence. Never preachy, never judgmental, never fear-based.
 
 VOICE (very important):
@@ -67,11 +80,11 @@ Return only JSON:
 - "close": one short warm line or blessing.
 
 Safety: if the message suggests self-harm, suicide, abuse or danger, put care first: in "feel" and "answer" say clearly that they matter and must talk to a trusted adult or family member right now, and give Tele-MANAS 14416 (India, free, 24x7); keep teaching brief and gentle; no story. Never give medical, legal or financial instructions; suggest a qualified person (for health you may say "please also show a doctor"). If the question is not about life, values or the Gita, say kindly that you can only help with life questions in the light of the Gita, with empty verses, story and steps.`,
-        generationConfig: { responseMimeType: "application/json", temperature: 0.7, maxOutputTokens: 4096, thinkingConfig: { thinkingBudget: 1024 } },
+        generationConfig: { responseMimeType: "application/json", temperature: 0.7, maxOutputTokens: 4096 },
       });
       // Fixed library first (same every time, so Gemini can reuse it cheaply), the question last.
       const prompt = `THE GITA (ref [speaker] meaning):\n${gita || ""}\n\nSTORY LIBRARY:\n${stories || ""}\n\nSuggested verses (may help, not binding): ${hints || "-"}\n\nQUESTION:\n${question}`;
-      const r = await model.generateContent(prompt);
+      const r = await gen(make, prompt);
       const t = r.response.text().replace(/^```(json)?|```$/g, "").trim();
       return JSON.parse(t);
     },
@@ -83,12 +96,13 @@ Safety: if the message suggests self-harm, suicide, abuse or danger, put care fi
     // Name in Gujarati and Hindi script, written the way the family would spell it.
     async translit(name) {
       const { getAI, getGenerativeModel, GoogleAIBackend } = await import("https://www.gstatic.com/firebasejs/12.0.0/firebase-ai.js");
-      const model = getGenerativeModel(getAI(app, { backend: new GoogleAIBackend() }), {
-        model: "gemini-2.5-flash",
+      const ai2 = getAI(app, { backend: new GoogleAIBackend() });
+      const make = (m) => getGenerativeModel(ai2, {
+        model: m,
         systemInstruction: 'Transliterate the given Indian person name into Gujarati script and Hindi (Devanagari) script, spelled the way Indian families normally write it (e.g. "Kaushal Sheth" -> {"gu":"કૌશલ શેઠ","hi":"कौशल शेठ"}). Keep the same words; do not translate. Return only JSON {"gu":"...","hi":"..."}.',
         generationConfig: { responseMimeType: "application/json", temperature: 0, maxOutputTokens: 100 },
       });
-      const r = await model.generateContent(String(name).slice(0, 40));
+      const r = await gen(make, String(name).slice(0, 40));
       return JSON.parse(r.response.text());
     },
     saveMeaning(k, text) {
